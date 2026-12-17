@@ -109,3 +109,9 @@ Myka Eleanee Belbestre, Al Shaikh Baguinsodon.
 - **Kept / changed:** Kept the structure but added a preparation note requiring each member to review, confirm, and sign before submission; no personal opinions were invented as facts.
 - **Why:** The forms satisfy the submission requirement without claiming that absent members signed or submitted them.
 
+### Entry 18 — Render deployment (Deployment)
+- **Asked:** How can the backend and frontend both be deployed when the instructor requires both?
+- **AI gave:** Separate static-site and API deployments, or one Express service serving static files plus `/api`.
+- **Kept / changed:** Chose one Render Node web service because Express already serves the frontend; added a Blueprint with a private MySQL service and a safe initializer.
+- **Why:** A single origin avoids CORS and cross-site cookie problems, and the initializer seeds only an empty database so redeploys do not erase data.
+

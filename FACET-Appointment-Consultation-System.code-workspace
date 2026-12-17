@@ -107,6 +107,17 @@
         }
       },
       {
+        "label": "npm: start:render",
+        "type": "npm",
+        "script": "start:render",
+        "isBackground": true,
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated"
+        }
+      },
+      {
         "label": "Verify project",
         "dependsOn": ["npm: test", "npm: audit"],
         "dependsOrder": "sequence",

@@ -8,11 +8,12 @@
 - [x] Pure client logic, MVC, review audit, Express REST API, MySQL and auth.
 - [x] `npm test`: 27 tests pass.
 - [x] `npm run audit`: 16 pages, 3 stylesheets, 19 modules, 0 problems.
-- [x] AI log with 17 recorded decisions, including rejected AI suggestions.
+- [x] AI log with 18 recorded decisions, including rejected AI suggestions.
 - [x] Template-based project documentation PDF (30 page objects).
 - [x] Peer evaluation PDF with one form for each of the five members.
 - [x] Real screenshots for Figures 1–6.
 - [x] VS Code workspace file, settings and extension recommendations; open `FACET-Appointment-Consultation-System.code-workspace`.
+- [x] Render Blueprint and safe database initializer for combined frontend/backend deployment.
 
 ## Requires the repo owner / members outside this workspace
 
@@ -23,7 +24,7 @@
 - [ ] Have each member review, confirm and sign the peer evaluation forms.
 - [ ] Have each member sign the certification page, then regenerate the documentation PDF.
 - [x] Paste the tagged commit links into section headers of `PROJECT_DOCUMENTATION.html` and regenerate the PDF.
-- [ ] Optional: deploy the app and fill the deployed URL field.
+- [ ] Deploy the combined frontend/backend web service on Render using `render.yaml`, then fill the deployed URL field.
 
 ## Local verification commands
 
