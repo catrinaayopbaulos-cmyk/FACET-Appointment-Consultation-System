@@ -2,12 +2,22 @@
  * FACET Appointment Consultation System
  * main.js - ES module entry point loaded with <script type="module">.
  *
- * Activity 1: ES6+ syntax, responsive navigation, and form prevalidation
- * with inline error messages. Later activities import logic.js (A2) and
- * the MVC controller (A3) from this same entry point.
+ * Activity 1: semantic pages, responsive navigation, ES6+ syntax.
+ * Activity 2: imports pure rules from logic.js, catches ValidationError with
+ * try/catch, and formats money/dates with Intl. Activity 3 adds the controller.
  */
 
-// --- Shared helpers (exported so the views can reuse them) ----------------
+import {
+  ValidationError,
+  validateAppointment,
+  validateRegistration,
+  validateLogin,
+  validateAvailability,
+  formatCurrencyPHP,
+  SERVICE_FEE_PHP
+} from './modules/logic.js';
+
+// --- Shared DOM helpers ----------------------------------------------------
 export const $ = (selector, root = document) => root.querySelector(selector);
 export const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
@@ -34,37 +44,51 @@ export function clearFieldErrors(form) {
   $$('[aria-invalid]', form).forEach(control => control.removeAttribute('aria-invalid'));
 }
 
-/**
- * Activity 1 prevalidation: every field with `required` must have a value and
- * email inputs must contain an @. Errors appear beside the field, and focus
- * moves to the first invalid control. Activity 2 replaces the rules with a
- * pure validation module; the DOM plumbing stays the same.
- */
-export function prevalidate(form) {
-  clearFieldErrors(form);
-  const controls = $$('input[required], select[required], textarea[required]', form);
-  const invalid = [];
+// --- Activity 2: pure-rule driven prevalidation ----------------------------
+const FORM_RULES = {
+  bookingForm: values => validateAppointment(values, new Date()),
+  registerForm: values => validateRegistration(values),
+  loginForm: values => validateLogin(values),
+  availabilityForm: values => validateAvailability(values, new Date())
+};
 
-  for (const control of controls) {
-    const value = control.value.trim();
-    const label = $(`label[for="${control.id}"]`)?.textContent.replace('*', '').trim() || control.name;
+function wireValidatedForms() {
+  for (const [formId, rule] of Object.entries(FORM_RULES)) {
+    const form = document.getElementById(formId);
+    if (!form) continue;
 
-    if (!value) {
-      setFieldError(control.name, `${label} is required.`);
-      invalid.push(control);
-      continue;
-    }
-    if (control.type === 'email' && !value.includes('@')) {
-      setFieldError(control.name, 'Enter a valid email address.');
-      invalid.push(control);
-    }
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      clearFieldErrors(form);
+      const values = Object.fromEntries(new FormData(form));
+
+      try {
+        const validated = rule(values);
+        form.dataset.validated = JSON.stringify(validated);
+        showToast('All fields look good. Connecting to the server in Activity 5.', 'success');
+      } catch (error) {
+        if (error instanceof ValidationError) {
+          setFieldError(error.field, error.message);
+          document.getElementById(error.field)?.focus();
+          showToast(error.message, 'error');
+        } else {
+          showToast('Something went wrong while checking this form.', 'error');
+        }
+      }
+    });
   }
-
-  invalid[0]?.focus();
-  return invalid.length === 0;
 }
 
-// --- Page shell behaviour -------------------------------------------------
+// --- Activity 2: Intl formatting on the page ------------------------------
+function wireFormatting() {
+  $$('[data-currency]').forEach(el => {
+    el.textContent = formatCurrencyPHP(el.dataset.currency);
+  });
+  const preview = $('#serviceFeePreview');
+  if (preview) preview.textContent = formatCurrencyPHP(SERVICE_FEE_PHP);
+}
+
+// --- Page shell behaviour --------------------------------------------------
 function wireNavigation() {
   $$('[data-year]').forEach(el => { el.textContent = String(new Date().getFullYear()); });
 
@@ -76,16 +100,6 @@ function wireNavigation() {
   });
 }
 
-function wirePrevalidation() {
-  $$('form[novalidate]').forEach(form => {
-    form.addEventListener('submit', event => {
-      if (!prevalidate(form)) {
-        event.preventDefault();
-        showToast('Please correct the highlighted fields.', 'error');
-      }
-    });
-  });
-}
-
 wireNavigation();
-wirePrevalidation();
+wireValidatedForms();
+wireFormatting();

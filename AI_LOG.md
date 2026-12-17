@@ -31,3 +31,15 @@ Myka Eleanee Belbestre, Al Shaikh Baguinsodon.
 - **Kept / changed:** Kept it and added `npm run build:pages`.
 - **Why:** Uniform navigation, typography and component markup are guaranteed by construction rather than by review.
 
+### Entry 5 — Pure validation rules (Activity 2)
+- **Asked:** Write business rules that contain no DOM code, throw on invalid input, and can be unit tested.
+- **AI gave:** `client/js/modules/logic.js` with `ValidationError`, validators for appointments/registration/login/availability, ownership and transition rules, plus `tests/logic.test.js`.
+- **Kept / changed:** Kept the module and tests. Changed the date validators so the reference date is an explicit argument; the AI's first version read `new Date()` internally, which is not pure.
+- **Why:** The rubric requires pure functions. Passing the date in makes every test deterministic.
+
+### Entry 6 — Intl formatting (Activity 2)
+- **Asked:** Where should the system use `Intl.NumberFormat` and `Intl.DateTimeFormat` when appointments have no prices?
+- **AI gave:** Add a `serviceFee` field (currently ₱0.00) so currency formatting has a real use, and format all dates in `en-PH`.
+- **Kept / changed:** Kept `formatCurrencyPHP`, `formatDatePH`, `formatDateTimePH` and the fee preview. Rejected the AI's suggestion to invent processing fees.
+- **Why:** Satisfies the checklist without changing the real-life FACET process.
+
