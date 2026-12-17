@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FACET Appointment Consultation System - User guide">
+  <title>User guide | FACET</title>
+  <link rel="icon" type="image/png" href="assets/facet-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="user-guide" data-role="public">
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="FACET home">
+      <span class="brand__mark"><img src="assets/facet-logo.png" alt="FACET logo"></span>
+      <span><span class="brand__name">FACET</span><span class="brand__tag">Appointment Consultation System</span></span>
+    </a>
+    <button class="menu-toggle" type="button" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+    <nav class="top-nav" id="topNav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="faculty-directory.html">Faculty Directory</a>
+      <a href="appointment-booking.html">Book Appointment</a>
+      <a href="how-to-use.html" class="is-active" aria-current="page">How to Use FACET</a>
+      <a href="queue.html">Queue Display</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn--ghost" href="login.html">Sign in</a>
+      <a class="btn btn--primary" href="appointment-booking.html">Book an appointment</a>
+    </div>
+  </header>
+<main>
+  
+    <div class="page-heading">
+      <div><h1>FACET user guide</h1><p>Everything you need, in writing</p></div>
+    </div>
+  <div class="dashboard-grid--equal grid">
+    <section class="card card--padded">
+      <span class="section__label">Students</span><h2>Booking a consultation</h2>
+      <ol><li>Register or sign in.</li><li>Open <a href="appointment-booking.html">Book an appointment</a>.</li><li>Complete every required field; inline errors explain what needs fixing.</li><li>Submit and wait for the secretary&rsquo;s decision.</li><li>On the appointment date, check in from your dashboard to receive a queue number.</li></ol>
+    </section>
+    <section class="card card--padded">
+      <span class="section__label">Students</span><h2>Understanding statuses</h2>
+      <p><span class="badge badge--pending">Pending</span> awaiting review.</p>
+      <p><span class="badge badge--approved">Approved</span> confirmed, not yet checked in.</p>
+      <p><span class="badge badge--declined">Declined</span> not scheduled.</p>
+      <p><span class="badge badge--serving">Serving</span> your number is being called.</p>
+      <p><span class="badge badge--completed">Completed</span> consultation finished.</p>
+    </section>
+    <section class="card card--padded">
+      <span class="section__label">Faculty</span><h2>Availability and profile</h2>
+      <ol><li>Open <a href="availability.html">Manage availability</a> and add a date, time range and slot count.</li><li>Review assigned appointments from your dashboard.</li><li>Update your <a href="faculty-profile.html?id=1">profile</a> so students can find you.</li></ol>
+    </section>
+    <section class="card card--padded">
+      <span class="section__label">Secretaries</span><h2>Queue and reports</h2>
+      <ol><li>Approve or decline requests in <a href="appointment-management.html">Manage appointments</a>.</li><li>Use <a href="queue.html">Queue management</a> to call and complete students.</li><li>Export the office summary from <a href="reports.html">Reports</a>.</li></ol>
+    </section>
+  </div></main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>&copy; <span data-year></span> <strong>FACET</strong> &middot; Faculty of Computing, Engineering, and Technology</span>
+      <span><a href="user-guide.html">User Guide</a> &middot; <a href="how-to-use.html">Video Tutorials</a> &middot; <a href="index.html">Home</a></span>
+    </div>
+  </footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

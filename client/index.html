@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FACET Appointment Consultation System - Welcome">
+  <title>Welcome | FACET</title>
+  <link rel="icon" type="image/png" href="assets/facet-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="home" data-role="public">
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="FACET home">
+      <span class="brand__mark"><img src="assets/facet-logo.png" alt="FACET logo"></span>
+      <span><span class="brand__name">FACET</span><span class="brand__tag">Appointment Consultation System</span></span>
+    </a>
+    <button class="menu-toggle" type="button" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+    <nav class="top-nav" id="topNav" aria-label="Primary navigation">
+      <a href="index.html" class="is-active" aria-current="page">Home</a>
+      <a href="faculty-directory.html">Faculty Directory</a>
+      <a href="appointment-booking.html">Book Appointment</a>
+      <a href="how-to-use.html">How to Use FACET</a>
+      <a href="queue.html">Queue Display</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn--ghost" href="login.html">Sign in</a>
+      <a class="btn btn--primary" href="appointment-booking.html">Book an appointment</a>
+    </div>
+  </header>
+<main>
+  <section class="hero">
+    <div class="hero__inner">
+      <span class="hero__badge">FACET &middot; Davao Oriental State University</span>
+      <h1 class="hero__title">Appointment <span>Consultation</span> made simple.</h1>
+      <p class="hero__lead">Request a consultation with a FACET faculty member, track your appointment, and join the on-campus queue without standing in line.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--lg" href="appointment-booking.html">Book an appointment</a>
+        <a class="btn btn--outline btn--lg" href="how-to-use.html">Watch the guide</a>
+        <a class="btn btn--secondary btn--lg" href="queue.html">View public queue</a>
+      </div>
+      <div class="hero__stats">
+        <div class="stat-card"><span class="stat-card__label">Faculty available</span><span class="stat-card__value" id="heroFacultyCount">&mdash;</span></div>
+        <div class="stat-card"><span class="stat-card__label">Appointments today</span><span class="stat-card__value" id="heroTodayCount">&mdash;</span></div>
+        <div class="stat-card"><span class="stat-card__label">Now serving</span><span class="stat-card__value" id="heroQueueNumber">&mdash;</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="section section--surface">
+    <div class="section__inner">
+      <span class="section__label">Built for FACET</span>
+      <h2 class="section__title">One system, three portals</h2>
+      <p class="section__lead">Students, faculty and secretaries see the same familiar FACET interface with only the tools they need.</p>
+      <div class="feature-grid">
+        <article class="feature"><div class="feature__icon" aria-hidden="true">🎓</div><h3>Student portal</h3><p>Book a consultation, check its status, and check in on the day of your appointment.</p></article>
+        <article class="feature"><div class="feature__icon" aria-hidden="true">👩‍🏫</div><h3>Faculty portal</h3><p>Publish availability and review appointments assigned to you.</p></article>
+        <article class="feature"><div class="feature__icon" aria-hidden="true">🗂️</div><h3>Secretary portal</h3><p>Approve requests, manage the physical queue, and generate reports.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="section section--warm">
+    <div class="section__inner">
+      <span class="section__label">How it works</span>
+      <h2 class="section__title">From request to consultation</h2>
+      <div class="step-list">
+        <div class="step"><div class="step__number">1</div><h4>Submit a request</h4><p>Choose a faculty member, date and concern.</p></div>
+        <div class="step"><div class="step__number">2</div><h4>Wait for approval</h4><p>The secretary reviews and approves your request.</p></div>
+        <div class="step"><div class="step__number">3</div><h4>Check in</h4><p>On the appointment date, check in to receive a queue number.</p></div>
+        <div class="step"><div class="step__number">4</div><h4>Get consulted</h4><p>Watch the queue board and proceed when your number is called.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="section section--surface">
+    <div class="section__inner">
+      <div class="cta-band">
+        <div><h2>Ready to begin?</h2><p>New here? Create an account in less than a minute.</p></div>
+        <div class="hero__actions"><a class="btn btn--primary" href="register.html">Create account</a><a class="btn btn--secondary" href="user-guide.html">Read the user guide</a></div>
+      </div>
+    </div>
+  </section></main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>&copy; <span data-year></span> <strong>FACET</strong> &middot; Faculty of Computing, Engineering, and Technology</span>
+      <span><a href="user-guide.html">User Guide</a> &middot; <a href="how-to-use.html">Video Tutorials</a> &middot; <a href="index.html">Home</a></span>
+    </div>
+  </footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

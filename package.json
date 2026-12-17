@@ -1,0 +1,28 @@
+{
+  "name": "facet-appointment-consultation-system",
+  "version": "2.0.0",
+  "private": true,
+  "description": "FACET Appointment Consultation System - ITPFE 1 Final Project",
+  "type": "module",
+  "main": "server/app.js",
+  "scripts": {
+    "dev": "node --watch server/app.js",
+    "start": "node server/app.js",
+    "seed": "node server/scripts/init-db.js",
+    "build:pages": "node scripts/build-pages.mjs",
+    "test": "node --test tests/*.test.js",
+    "test:logic": "node --test tests/logic.test.js",
+    "check": "node --check server/app.js && node --check client/js/main.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.11.5"
+  }
+}

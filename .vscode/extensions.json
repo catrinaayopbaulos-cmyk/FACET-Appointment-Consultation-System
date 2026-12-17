@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "esbenp.prettier-vscode",
+    "ritwickdey.LiveServer",
+    "eamodio.gitlens",
+    "mysql-toolbox"
+  ]
+}

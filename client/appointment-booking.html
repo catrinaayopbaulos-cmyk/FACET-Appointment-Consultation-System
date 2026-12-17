@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FACET Appointment Consultation System - Book an appointment">
+  <title>Book an appointment | FACET</title>
+  <link rel="icon" type="image/png" href="assets/facet-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="appointment-booking" data-role="student">
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="FACET home">
+      <span class="brand__mark"><img src="assets/facet-logo.png" alt="FACET logo"></span>
+      <span><span class="brand__name">FACET</span><span class="brand__tag">Appointment Consultation System</span></span>
+    </a>
+    <button class="menu-toggle" type="button" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+    <nav class="top-nav" id="topNav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="faculty-directory.html">Faculty Directory</a>
+      <a href="appointment-booking.html" class="is-active" aria-current="page">Book Appointment</a>
+      <a href="how-to-use.html">How to Use FACET</a>
+      <a href="queue.html">Queue Display</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn--ghost" href="login.html">Sign in</a>
+      <a class="btn btn--primary" href="appointment-booking.html">Book an appointment</a>
+    </div>
+  </header>
+<div class="app-shell">
+    <aside class="sidebar" aria-label="student portal navigation">
+      <p class="sidebar__label">student portal</p>
+      <nav class="sidebar__nav">
+        <a class="sidebar__link" href="student-dashboard.html"><span class="sidebar__icon" aria-hidden="true">⌂</span>My Dashboard</a>
+        <a class="sidebar__link is-active" href="appointment-booking.html"><span class="sidebar__icon" aria-hidden="true">＋</span>Book Appointment</a>
+        <a class="sidebar__link" href="student-dashboard.html#my-appointments"><span class="sidebar__icon" aria-hidden="true">☰</span>My Appointments</a>
+        <a class="sidebar__link" href="notifications.html"><span class="sidebar__icon" aria-hidden="true">◉</span>Notifications</a>
+        <a class="sidebar__link" href="how-to-use.html"><span class="sidebar__icon" aria-hidden="true">▶</span>How to Use FACET</a>
+      </nav>
+      <p class="sidebar__note">All portals share the same FACET V2 palette and components. Orange marks the active section.</p>
+    </aside><main class="app-main"><div class="content-width">
+  
+    <div class="page-heading">
+      <div><h1>Book an appointment</h1><p>Request a consultation with a FACET faculty member</p></div>
+    </div>
+  <div class="detail-grid">
+    <section class="card">
+      <div class="card__header"><h2 class="card__title">Appointment details</h2><span class="badge badge--neutral">Step 1 of 1</span></div>
+      <div class="card__body">
+        <div class="alert alert--success is-hidden" id="formSuccess" role="status"></div>
+        <div class="alert alert--error is-hidden" id="formAlert" role="alert"></div>
+        <form id="bookingForm" novalidate>
+          <div class="form-grid">
+            
+        <div class="form-group">
+          <label class="form-label" for="studentName">Full name <span class="required">*</span></label>
+          <input class="input" id="studentName" name="studentName" placeholder="Juan D. Cruz" required>
+          <span class="field-error" data-error-for="studentName" aria-live="polite"></span>
+        </div>
+            
+        <div class="form-group">
+          <label class="form-label" for="studentId">Student ID <span class="required">*</span></label>
+          <input class="input" id="studentId" name="studentId" placeholder="2026-0001" required>
+          <span class="field-error" data-error-for="studentId" aria-live="polite"></span>
+        </div>
+            
+        <div class="form-group">
+          <label class="form-label" for="courseYear">Course &amp; year</label>
+          <input class="input" id="courseYear" name="courseYear" placeholder="BSCS 3rd year">
+          <span class="field-error" data-error-for="courseYear" aria-live="polite"></span>
+        </div>
+            
+        <div class="form-group">
+          <label class="form-label" for="email">Email address <span class="required">*</span></label>
+          <input class="input" id="email" name="email" type="email" placeholder="you@dorsu.edu.ph" required>
+          <span class="field-error" data-error-for="email" aria-live="polite"></span>
+        </div>
+            
+        <div class="form-group">
+          <label class="form-label" for="facultyId">Faculty member</label>
+          <select class="select" id="facultyId" name="facultyId"><option value="Loading faculty…">Loading faculty…</option></select>
+          <span class="field-error" data-error-for="facultyId" aria-live="polite"></span>
+        </div>
+            
+        <div class="form-group">
+          <label class="form-label" for="office">Office</label>
+          <select class="select" id="office" name="office"><option value="Faculty of Computing, Engineering, and Technology (FACET)">Faculty of Computing, Engineering, and Technology (FACET)</option></select>
+          <span class="field-error" data-error-for="office" aria-live="polite"></span>
+        </div>
+            
+        <div class="form-group">
+          <label class="form-label" for="date">Preferred date <span class="required">*</span></label>
+          <input class="input" id="date" name="date" type="date" required>
+          <span class="field-error" data-error-for="date" aria-live="polite"></span>
+        </div>
+            
+        <div class="form-group">
+          <label class="form-label" for="time">Preferred time <span class="required">*</span></label>
+          <input class="input" id="time" name="time" type="time" required>
+          <span class="field-error" data-error-for="time" aria-live="polite"></span>
+        </div>
+            
+        <div class="form-group form-group--full">
+          <label class="form-label" for="concern">Concern <span class="required">*</span></label>
+          <textarea class="textarea" id="concern" name="concern" placeholder="Briefly describe what you would like to discuss." required></textarea>
+          <span class="field-error" data-error-for="concern" aria-live="polite"></span>
+        </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn--primary" type="submit" id="submitBooking">Submit request</button>
+            <button class="btn btn--cancel" type="reset">Clear form</button>
+          </div>
+        </form>
+      </div>
+    </section>
+    <aside class="list-stack">
+      <section class="card card--padded"><h3>Service fee</h3><p class="stat-card__value" id="serviceFeePreview">&#8369;0.00</p><p class="text-muted text-small">Consultations are currently free. The formatted amount appears on your receipt and in reports.</p></section>
+      <section class="card card--padded"><h3>Before you submit</h3><p class="text-muted text-small">Requests are reviewed by the secretary. You will receive a queue number only after checking in on the appointment date.</p></section>
+      <section class="card card--padded"><h3>Need help?</h3><a class="btn btn--secondary btn--block" href="how-to-use.html">Watch the tutorial</a></section>
+    </aside>
+  </div></div></main></div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>&copy; <span data-year></span> <strong>FACET</strong> &middot; Faculty of Computing, Engineering, and Technology</span>
+      <span><a href="user-guide.html">User Guide</a> &middot; <a href="how-to-use.html">Video Tutorials</a> &middot; <a href="index.html">Home</a></span>
+    </div>
+  </footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

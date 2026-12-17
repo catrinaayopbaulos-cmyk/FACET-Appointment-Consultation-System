@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FACET Appointment Consultation System - How to use FACET">
+  <title>How to use FACET | FACET</title>
+  <link rel="icon" type="image/png" href="assets/facet-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="how-to-use" data-role="public">
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="FACET home">
+      <span class="brand__mark"><img src="assets/facet-logo.png" alt="FACET logo"></span>
+      <span><span class="brand__name">FACET</span><span class="brand__tag">Appointment Consultation System</span></span>
+    </a>
+    <button class="menu-toggle" type="button" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+    <nav class="top-nav" id="topNav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="faculty-directory.html">Faculty Directory</a>
+      <a href="appointment-booking.html">Book Appointment</a>
+      <a href="how-to-use.html" class="is-active" aria-current="page">How to Use FACET</a>
+      <a href="queue.html">Queue Display</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn--ghost" href="login.html">Sign in</a>
+      <a class="btn btn--primary" href="appointment-booking.html">Book an appointment</a>
+    </div>
+  </header>
+<main>
+  
+    <div class="page-heading">
+      <div><h1>How to use FACET</h1><p>Short video tutorials for every portal</p></div>
+    </div>
+  <div class="alert alert--info">The demo clip is a placeholder. Replace <code>assets/video/facet-overview.mp4</code> with your recorded walkthrough; captions are already provided.</div>
+  <div class="tutorial-tabs" role="tablist" aria-label="Tutorial role">
+    <button class="tutorial-tab is-active" type="button" role="tab" aria-selected="true" data-tutorial="student">For students</button>
+    <button class="tutorial-tab" type="button" role="tab" aria-selected="false" data-tutorial="faculty">For faculty</button>
+    <button class="tutorial-tab" type="button" role="tab" aria-selected="false" data-tutorial="secretary">For secretaries</button>
+  </div>
+  <section class="card card--padded" style="margin-bottom:var(--space-5)">
+    <h3>Audio overview</h3>
+    <p class="text-muted text-small">Short narrated introduction with synchronized captions.</p>
+    <audio controls preload="metadata" aria-label="FACET audio overview">
+      <source src="assets/video/facet-overview.wav" type="audio/wav">
+      <track kind="captions" src="assets/video/facet-overview.vtt" srclang="en" label="English" default>
+      Your browser does not support HTML5 audio.
+    </audio>
+  </section>
+  <section class="tutorial-panel is-active" id="tutorial-student" role="tabpanel">
+    <div class="tutorial-layout">
+      
+      <article class="video-card">
+        <div class="video-container">
+          <video controls preload="metadata" poster="assets/facet-logo.png" aria-label="Booking and checking in">
+            <source src="assets/video/facet-overview.mp4" type="video/mp4">
+            <track kind="captions" src="assets/video/facet-overview.vtt" srclang="en" label="English" default>
+            Your browser does not support HTML5 video. Read the <a href="user-guide.html">written guide</a> instead.
+          </video>
+        </div>
+        <div class="video-card__body"><h3 class="video-card__title">Booking and checking in</h3><p class="video-card__desc">Create a request, receive approval, then check in on the day of your consultation to get a queue number.</p></div>
+        <div class="video-card__footer"><a class="btn btn--primary btn--sm" href="user-guide.html">Open written guide</a><span class="text-muted text-small">Captions: English</span></div>
+      </article>
+      <div class="card card--padded"><h3>Steps</h3><div class="guide-list">
+        <div class="guide-step"><span class="guide-step__num">1</span><div><h4>Create your account</h4><p>Register with your school email and sign in.</p></div></div>
+        <div class="guide-step"><span class="guide-step__num">2</span><div><h4>Book a slot</h4><p>Pick a faculty member, date, time and concern.</p></div></div>
+        <div class="guide-step"><span class="guide-step__num">3</span><div><h4>Check in</h4><p>Open your dashboard on the appointment date and check in.</p></div></div>
+        <div class="guide-step"><span class="guide-step__num">4</span><div><h4>Watch the board</h4><p>Proceed to the counter when your queue number is called.</p></div></div>
+      </div></div>
+    </div>
+  </section>
+  <section class="tutorial-panel" id="tutorial-faculty" role="tabpanel">
+    <div class="tutorial-layout">
+      
+      <article class="video-card">
+        <div class="video-container">
+          <video controls preload="metadata" poster="assets/facet-logo.png" aria-label="Managing your availability">
+            <source src="assets/video/facet-overview.mp4" type="video/mp4">
+            <track kind="captions" src="assets/video/facet-overview.vtt" srclang="en" label="English" default>
+            Your browser does not support HTML5 video. Read the <a href="user-guide.html">written guide</a> instead.
+          </video>
+        </div>
+        <div class="video-card__body"><h3 class="video-card__title">Managing your availability</h3><p class="video-card__desc">Publish consultation slots and review the appointments assigned to you.</p></div>
+        <div class="video-card__footer"><a class="btn btn--primary btn--sm" href="user-guide.html">Open written guide</a><span class="text-muted text-small">Captions: English</span></div>
+      </article>
+      <div class="card card--padded"><h3>Steps</h3><div class="guide-list">
+        <div class="guide-step"><span class="guide-step__num">1</span><div><h4>Open availability</h4><p>Add the date, time range and number of slots.</p></div></div>
+        <div class="guide-step"><span class="guide-step__num">2</span><div><h4>Review requests</h4><p>Check the appointments assigned to you each day.</p></div></div>
+        <div class="guide-step"><span class="guide-step__num">3</span><div><h4>Update your profile</h4><p>Keep your directory details accurate for students.</p></div></div>
+      </div></div>
+    </div>
+  </section>
+  <section class="tutorial-panel" id="tutorial-secretary" role="tabpanel">
+    <div class="tutorial-layout">
+      
+      <article class="video-card">
+        <div class="video-container">
+          <video controls preload="metadata" poster="assets/facet-logo.png" aria-label="Approving requests and running the queue">
+            <source src="assets/video/facet-overview.mp4" type="video/mp4">
+            <track kind="captions" src="assets/video/facet-overview.vtt" srclang="en" label="English" default>
+            Your browser does not support HTML5 video. Read the <a href="user-guide.html">written guide</a> instead.
+          </video>
+        </div>
+        <div class="video-card__body"><h3 class="video-card__title">Approving requests and running the queue</h3><p class="video-card__desc">Approve appointments, call the next student, and export reports.</p></div>
+        <div class="video-card__footer"><a class="btn btn--primary btn--sm" href="user-guide.html">Open written guide</a><span class="text-muted text-small">Captions: English</span></div>
+      </article>
+      <div class="guide-step" style="display:block"><div class="guide-list">
+        <div class="guide-step"><span class="guide-step__num">1</span><div><h4>Review pending requests</h4><p>Approve or decline each booking.</p></div></div>
+        <div class="guide-step"><span class="guide-step__num">2</span><div><h4>Call the next student</h4><p>Use the queue board to announce the next number.</p></div></div>
+        <div class="guide-step"><span class="guide-step__num">3</span><div><h4>Complete and report</h4><p>Close the transaction and export the office summary.</p></div></div>
+      </div></div>
+    </div>
+  </section></main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>&copy; <span data-year></span> <strong>FACET</strong> &middot; Faculty of Computing, Engineering, and Technology</span>
+      <span><a href="user-guide.html">User Guide</a> &middot; <a href="how-to-use.html">Video Tutorials</a> &middot; <a href="index.html">Home</a></span>
+    </div>
+  </footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

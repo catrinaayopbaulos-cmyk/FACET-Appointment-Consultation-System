@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FACET Appointment Consultation System - Faculty directory">
+  <title>Faculty directory | FACET</title>
+  <link rel="icon" type="image/png" href="assets/facet-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="faculty-directory" data-role="public">
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="FACET home">
+      <span class="brand__mark"><img src="assets/facet-logo.png" alt="FACET logo"></span>
+      <span><span class="brand__name">FACET</span><span class="brand__tag">Appointment Consultation System</span></span>
+    </a>
+    <button class="menu-toggle" type="button" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+    <nav class="top-nav" id="topNav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="faculty-directory.html" class="is-active" aria-current="page">Faculty Directory</a>
+      <a href="appointment-booking.html">Book Appointment</a>
+      <a href="how-to-use.html">How to Use FACET</a>
+      <a href="queue.html">Queue Display</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn--ghost" href="login.html">Sign in</a>
+      <a class="btn btn--primary" href="appointment-booking.html">Book an appointment</a>
+    </div>
+  </header>
+<main>
+  
+    <div class="page-heading">
+      <div><h1>Faculty directory</h1><p>Find the right person to consult</p></div>
+    </div>
+  <section class="card">
+    <div class="card__header"><h2 class="card__title">FACET faculty</h2><input class="input" type="search" id="facultySearch" placeholder="Search by name or department" aria-label="Search faculty" style="width:min(300px,60vw)"></div>
+    <div class="card__body"><div class="table-wrap"><table class="data-table">
+      <thead><tr><th>Name</th><th>Department</th><th>Office</th><th>Expertise</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="facultyTbody"><tr><td colspan="6" class="data-table__empty">Loading faculty&hellip;</td></tr></tbody>
+    </table></div></div>
+  </section></main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>&copy; <span data-year></span> <strong>FACET</strong> &middot; Faculty of Computing, Engineering, and Technology</span>
+      <span><a href="user-guide.html">User Guide</a> &middot; <a href="how-to-use.html">Video Tutorials</a> &middot; <a href="index.html">Home</a></span>
+    </div>
+  </footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

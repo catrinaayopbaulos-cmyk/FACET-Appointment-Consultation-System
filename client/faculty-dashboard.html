@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FACET Appointment Consultation System - Faculty dashboard">
+  <title>Faculty dashboard | FACET</title>
+  <link rel="icon" type="image/png" href="assets/facet-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="faculty-dashboard" data-role="faculty">
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="FACET home">
+      <span class="brand__mark"><img src="assets/facet-logo.png" alt="FACET logo"></span>
+      <span><span class="brand__name">FACET</span><span class="brand__tag">Appointment Consultation System</span></span>
+    </a>
+    <button class="menu-toggle" type="button" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+    <nav class="top-nav" id="topNav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="faculty-directory.html">Faculty Directory</a>
+      <a href="appointment-booking.html">Book Appointment</a>
+      <a href="how-to-use.html">How to Use FACET</a>
+      <a href="queue.html">Queue Display</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn--ghost" href="login.html">Sign in</a>
+      <a class="btn btn--primary" href="appointment-booking.html">Book an appointment</a>
+    </div>
+  </header>
+<div class="app-shell">
+    <aside class="sidebar" aria-label="faculty portal navigation">
+      <p class="sidebar__label">faculty portal</p>
+      <nav class="sidebar__nav">
+        <a class="sidebar__link is-active" href="faculty-dashboard.html"><span class="sidebar__icon" aria-hidden="true">⌂</span>My Dashboard</a>
+        <a class="sidebar__link" href="availability.html"><span class="sidebar__icon" aria-hidden="true">▦</span>Manage Availability</a>
+        <a class="sidebar__link" href="appointment-management.html"><span class="sidebar__icon" aria-hidden="true">☰</span>My Appointments</a>
+        <a class="sidebar__link" href="faculty-profile.html?id=1"><span class="sidebar__icon" aria-hidden="true">◍</span>My Profile</a>
+        <a class="sidebar__link" href="notifications.html"><span class="sidebar__icon" aria-hidden="true">◉</span>Notifications</a>
+        <a class="sidebar__link" href="how-to-use.html"><span class="sidebar__icon" aria-hidden="true">▶</span>How to Use FACET</a>
+      </nav>
+      <p class="sidebar__note">All portals share the same FACET V2 palette and components. Orange marks the active section.</p>
+    </aside><main class="app-main"><div class="content-width">
+  
+    <div class="page-heading">
+      <div><h1>My dashboard</h1><p>Your FACET consultation schedule</p></div>
+    </div>
+  <div class="grid grid--4" style="margin-bottom:var(--space-6)">
+    <div class="stat-card"><span class="stat-card__label">Upcoming</span><span class="stat-card__value" id="statUpcoming">0</span></div>
+    <div class="stat-card"><span class="stat-card__label">Pending review</span><span class="stat-card__value" id="statPending">0</span></div>
+    <div class="stat-card"><span class="stat-card__label">Completed</span><span class="stat-card__value" id="statCompleted">0</span></div>
+    <div class="stat-card"><span class="stat-card__label">Open slots</span><span class="stat-card__value" id="statSlots">0</span></div>
+  </div>
+  <div class="dashboard-grid">
+    <section class="card">
+      <div class="card__header"><h2 class="card__title">Consultations assigned to me</h2><a class="btn btn--secondary btn--sm" href="availability.html">Manage availability</a></div>
+      <div class="card__body"><div class="table-wrap"><table class="data-table">
+        <thead><tr><th>Student</th><th>Date &amp; time</th><th>Concern</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="appointmentsTbody"><tr><td colspan="5" class="data-table__empty">Loading appointments&hellip;</td></tr></tbody>
+      </table></div></div>
+    </section>
+    <aside class="list-stack">
+      <section class="card card--padded"><h3>This week</h3><div id="upcomingList"><p class="text-muted text-small">No scheduled consultations.</p></div></section>
+      <section class="card card--padded"><h3>Profile</h3><p class="text-muted text-small" id="facultyProfileHint">Keep your directory details current.</p><a class="btn btn--secondary btn--block" href="faculty-profile.html?id=1">Open profile</a></section>
+    </aside>
+  </div></div></main></div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>&copy; <span data-year></span> <strong>FACET</strong> &middot; Faculty of Computing, Engineering, and Technology</span>
+      <span><a href="user-guide.html">User Guide</a> &middot; <a href="how-to-use.html">Video Tutorials</a> &middot; <a href="index.html">Home</a></span>
+    </div>
+  </footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.formatOnSave": true,
+  "editor.rulers": [100],
+  "files.eol": "\n",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.exclude": {
+    "**/node_modules": true
+  },
+  "css.validate": true,
+  "javascript.validate.enable": true,
+  "liveServer.settings.root": "/client",
+  "emmet.includeLanguages": {
+    "javascript": "javascriptreact"
+  }
+}

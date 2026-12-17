@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FACET Appointment Consultation System - Queue management">
+  <title>Queue management | FACET</title>
+  <link rel="icon" type="image/png" href="assets/facet-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="queue" data-role="public">
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="FACET home">
+      <span class="brand__mark"><img src="assets/facet-logo.png" alt="FACET logo"></span>
+      <span><span class="brand__name">FACET</span><span class="brand__tag">Appointment Consultation System</span></span>
+    </a>
+    <button class="menu-toggle" type="button" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+    <nav class="top-nav" id="topNav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="faculty-directory.html">Faculty Directory</a>
+      <a href="appointment-booking.html">Book Appointment</a>
+      <a href="how-to-use.html">How to Use FACET</a>
+      <a href="queue.html" class="is-active" aria-current="page">Queue Display</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn--ghost" href="login.html">Sign in</a>
+      <a class="btn btn--primary" href="appointment-booking.html">Book an appointment</a>
+    </div>
+  </header>
+<main>
+  
+    <div class="page-heading">
+      <div><h1>FACET queue</h1><p>Public display with secretary controls</p></div>
+    </div>
+  <div class="queue-board card">
+    <div class="queue-board__head">
+      <div><strong>Faculty of Computing, Engineering, and Technology (FACET)</strong><p class="text-muted text-small" id="queueClock">&nbsp;</p></div>
+      <label class="form-label" for="queueOffice">Office</label>
+      <select class="select" id="queueOffice" style="width:min(340px,100%)"><option>Faculty of Computing, Engineering, and Technology (FACET)</option></select>
+    </div>
+    <div class="queue-board__body">
+      <div class="queue-board__label">Now serving</div>
+      <div class="queue-board__number" id="queueNumber">&mdash;</div>
+      <div class="queue-board__student" id="queueStudent">Please wait for your number.</div>
+      <div class="queue-board__counter" id="queueCounter"></div>
+    </div>
+    <div class="queue-board__next"><strong>Next in line</strong><div id="nextNumbers"><span class="queue-chip">No waiting students</span></div></div>
+  </div>
+  <div class="card card--padded" style="margin-top:var(--space-5)">
+    <h2>Secretary controls</h2>
+    <p class="text-muted text-small">Calling the next student moves them to &ldquo;Serving&rdquo;. Completing the transaction frees the counter.</p>
+    <div class="form-actions">
+      <button class="btn btn--primary" type="button" id="callNextBtn">Call next student</button>
+      <button class="btn btn--secondary" type="button" id="completeBtn">Complete transaction</button>
+      <button class="btn btn--cancel" type="button" id="refreshQueueBtn">Refresh display</button>
+    </div>
+  </div></main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>&copy; <span data-year></span> <strong>FACET</strong> &middot; Faculty of Computing, Engineering, and Technology</span>
+      <span><a href="user-guide.html">User Guide</a> &middot; <a href="how-to-use.html">Video Tutorials</a> &middot; <a href="index.html">Home</a></span>
+    </div>
+  </footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
