@@ -43,3 +43,15 @@ Myka Eleanee Belbestre, Al Shaikh Baguinsodon.
 - **Kept / changed:** Kept `formatCurrencyPHP`, `formatDatePH`, `formatDateTimePH` and the fee preview. Rejected the AI's suggestion to invent processing fees.
 - **Why:** Satisfies the checklist without changing the real-life FACET process.
 
+### Entry 7 — MVC structure (Activity 3)
+- **Asked:** Design `model.js`, `controller.js` and a base `View` class with publisher-subscriber wiring.
+- **AI gave:** A model with `subscribe/publish`, a `View` base class with `addHandler`, and a controller that subscribes to model events and renders views.
+- **Kept / changed:** Kept the structure. Changed the model so a gateway object is injected by the controller; the AI's first version imported `fetch` directly into the model, breaking the "model has no network code" rule.
+- **Why:** The same model must work with the Activity 3 demo gateway and the Activity 5 REST gateway.
+
+### Entry 8 — Targeted DOM updates (Activity 3)
+- **Asked:** How can tables refresh without clearing what the user typed in a form or search box?
+- **AI gave:** Suggested re-rendering the whole page from a template on every event.
+- **Kept / changed:** **Rejected** full re-render. Views now update only `#appointmentsTbody`, stat values and list containers. During review we also found and fixed a column-count mismatch between four different tables and one shared renderer.
+- **Why:** Targeted updates are an explicit rubric requirement, and the mismatch would have produced broken tables in three portals.
+
