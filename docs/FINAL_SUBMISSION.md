@@ -12,7 +12,7 @@
 - [x] Template-based project documentation PDF (30 page objects).
 - [x] Peer evaluation PDF with one form for each of the five members.
 - [x] Real screenshots for Figures 1–6.
-- [x] VS Code workspace settings and extension recommendations in `.vscode/`.
+- [x] VS Code workspace file, settings and extension recommendations; open `FACET-Appointment-Consultation-System.code-workspace`.
 
 ## Requires the repo owner / members outside this workspace
 

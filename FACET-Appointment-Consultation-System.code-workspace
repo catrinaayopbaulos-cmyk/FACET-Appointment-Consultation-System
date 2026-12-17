@@ -1,0 +1,117 @@
+{
+  "folders": [
+    {
+      "name": "FACET Appointment Consultation System",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true,
+    "editor.formatOnSave": true,
+    "editor.rulers": [100],
+    "files.eol": "\n",
+    "files.trimTrailingWhitespace": true,
+    "files.insertFinalNewline": true,
+    "files.exclude": {
+      "**/node_modules": true,
+      "**/.git": true
+    },
+    "search.exclude": {
+      "**/node_modules": true,
+      "**/package-lock.json": true,
+      "**/docs/*.pdf": true
+    },
+    "css.validate": true,
+    "javascript.validate.enable": true,
+    "liveServer.settings.root": "/client",
+    "emmet.includeLanguages": {
+      "javascript": "javascriptreact"
+    }
+  },
+  "extensions": {
+    "recommendations": [
+      "esbenp.prettier-vscode",
+      "ritwickdey.LiveServer",
+      "eamodio.gitlens",
+      "mysql-toolbox"
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "type": "node",
+        "request": "launch",
+        "name": "Launch FACET API",
+        "program": "${workspaceFolder}/server/app.js",
+        "cwd": "${workspaceFolder}",
+        "console": "integratedTerminal",
+        "skipFiles": ["<node_internals>/**"]
+      },
+      {
+        "type": "node",
+        "request": "launch",
+        "name": "Seed MySQL database",
+        "program": "${workspaceFolder}/server/scripts/init-db.js",
+        "cwd": "${workspaceFolder}",
+        "console": "integratedTerminal",
+        "skipFiles": ["<node_internals>/**"]
+      }
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "npm: dev",
+        "type": "npm",
+        "script": "dev",
+        "isBackground": true,
+        "problemMatcher": [],
+        "group": "build",
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated"
+        }
+      },
+      {
+        "label": "npm: test",
+        "type": "npm",
+        "script": "test",
+        "problemMatcher": [],
+        "group": "test"
+      },
+      {
+        "label": "npm: audit",
+        "type": "npm",
+        "script": "audit",
+        "problemMatcher": [],
+        "group": "test"
+      },
+      {
+        "label": "npm: build:pages",
+        "type": "npm",
+        "script": "build:pages",
+        "problemMatcher": [],
+        "group": "build"
+      },
+      {
+        "label": "npm: seed",
+        "type": "npm",
+        "script": "seed",
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated"
+        }
+      },
+      {
+        "label": "Verify project",
+        "dependsOn": ["npm: test", "npm: audit"],
+        "dependsOrder": "sequence",
+        "problemMatcher": []
+      }
+    ]
+  }
+}

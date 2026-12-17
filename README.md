@@ -39,6 +39,14 @@ npm run dev               # http://localhost:3000
 Open `http://localhost:3000/index.html`. Sample password for all seeded roles:
 `Facet@2026`.
 
+### VS Code workspace
+
+Open `FACET-Appointment-Consultation-System.code-workspace` in VS Code
+(**File → Open Workspace from File…**). It includes the shared settings,
+extension recommendations, Run configurations for the API and seed script,
+and tasks for `npm run dev`, `npm test`, `npm run audit`, `npm run build:pages`,
+and a combined **Verify project** task.
+
 Useful commands:
 
 ```bash
