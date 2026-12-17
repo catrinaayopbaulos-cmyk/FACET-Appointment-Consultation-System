@@ -10,6 +10,7 @@
     "start": "node server/app.js",
     "seed": "node server/scripts/init-db.js",
     "build:pages": "node scripts/build-pages.mjs",
+    "audit": "node scripts/audit-design.mjs",
     "test": "node --test tests/*.test.js",
     "test:logic": "node --test tests/logic.test.js",
     "check": "node --check server/app.js && node --check client/js/main.js"

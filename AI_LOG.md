@@ -55,3 +55,9 @@ Myka Eleanee Belbestre, Al Shaikh Baguinsodon.
 - **Kept / changed:** **Rejected** full re-render. Views now update only `#appointmentsTbody`, stat values and list containers. During review we also found and fixed a column-count mismatch between four different tables and one shared renderer.
 - **Why:** Targeted updates are an explicit rubric requirement, and the mismatch would have produced broken tables in three portals.
 
+### Entry 9 — Consolidation review (Activity 4)
+- **Asked:** Audit all 16 pages, 3 stylesheets and 18 modules for palette drift, `!important`, shared navigation and MVC separation, then clean up the findings.
+- **AI gave:** `scripts/audit-design.mjs`, `docs/ACTIVITY_AUDIT.md` and a first report listing three failures.
+- **Kept / changed:** Kept the automated audit and the review table. Two reported failures came from palette colors mentioned in comments and the word "document" in a comment; we changed the checker to strip comments before testing. The genuine failure was `.is-hidden { display: none !important; }`; we removed the `!important` and rely on the ordered stylesheets.
+- **Why:** The audit must be trustworthy: it should catch real theme drift without producing noise that makes students ignore it.
+

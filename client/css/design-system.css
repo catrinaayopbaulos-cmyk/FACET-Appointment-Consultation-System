@@ -555,7 +555,7 @@ hr { border: 0; border-top: 1px solid var(--color-border); margin: var(--space-6
 /* ==========================================================================
    Utility / state helpers used by every view
    ========================================================================== */
-.is-hidden { display: none !important; }
+.is-hidden { display: none; }
 .spinner {
   width: 22px; height: 22px;
   border: 3px solid var(--color-primary-soft);
