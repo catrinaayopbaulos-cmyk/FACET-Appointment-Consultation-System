@@ -9,6 +9,8 @@
     "dev": "node --watch server/app.js",
     "start": "node server/app.js",
     "seed": "node server/scripts/init-db.js",
+    "deploy:init": "node server/scripts/deploy-init.js",
+    "start:render": "node server/scripts/deploy-init.js && node server/app.js",
     "build:pages": "node scripts/build-pages.mjs",
     "audit": "node scripts/audit-design.mjs",
     "test": "node --test tests/*.test.js",

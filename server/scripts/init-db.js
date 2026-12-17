@@ -1,7 +1,8 @@
 /**
- * init-db.js - Activity 6
- * Creates the MySQL schema and loads a fresh FACET demo dataset.
- * Run: npm run seed   (after copying .env.example to .env)
+ * init-db.js - Activity 6 / deployment
+ * Creates the MySQL schema and loads FACET demo data.
+ * Run: npm run seed         -> reset and reload all demo data
+ * Run: npm run deploy:init  -> create schema and seed only when the DB is empty
  */
 import 'dotenv/config';
 import fs from 'node:fs';
@@ -12,11 +13,11 @@ import bcrypt from 'bcryptjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '../..');
-const dbName = (process.env.DB_NAME || 'facet_appointments').replace(/[^A-Za-z0-9_]/g, '_');
+export const dbName = (process.env.DB_NAME || 'facet_appointments').replace(/[^A-Za-z0-9_]/g, '_');
 const OFFICE = 'Faculty of Computing, Engineering, and Technology (FACET)';
 const PASSWORD = 'Facet@2026';
 
-const config = {
+export const config = {
   host: process.env.DB_HOST || 'localhost',
   port: Number(process.env.DB_PORT) || 3306,
   user: process.env.DB_USER || 'root',
@@ -30,7 +31,7 @@ const day = offset => {
   return d.toISOString().slice(0, 10);
 };
 
-async function seed() {
+export async function seed({ reset = true } = {}) {
   const schemaPath = path.join(ROOT, 'database/schema.sql');
   const schema = fs.readFileSync(schemaPath, 'utf8').replaceAll('{{DB_NAME}}', dbName);
 
@@ -43,9 +44,16 @@ async function seed() {
   }
 
   const pool = mysql.createPool({ ...config, database: dbName, dateStrings: true });
-  const passwordHash = await bcrypt.hash(PASSWORD, 10);
 
   try {
+    const [[{ total }]] = await pool.execute('SELECT COUNT(*) AS total FROM users');
+    if (!reset && total > 0) {
+      console.log(`Database already has ${total} user(s); skipping seed.`);
+      return;
+    }
+
+    const passwordHash = await bcrypt.hash(PASSWORD, 10);
+
     // Child tables first so re-running the seed is safe.
     await pool.query('DELETE FROM notifications');
     await pool.query('DELETE FROM appointments');
@@ -130,9 +138,13 @@ async function seed() {
   }
 }
 
-try {
-  await seed();
-} catch (error) {
-  console.error('Seeding failed:', error.message);
-  process.exitCode = 1;
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  const ifEmpty = process.argv.includes('--if-empty');
+  try {
+    await seed({ reset: !ifEmpty });
+  } catch (error) {
+    console.error('Seeding failed:', error.message);
+    process.exitCode = 1;
+  }
 }
