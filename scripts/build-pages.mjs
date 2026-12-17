@@ -539,7 +539,6 @@ pages['how-to-use.html'] = shell({
   title: 'How to use FACET', page: 'how-to-use', active: 'tutorial',
   content: `
   ${heading('How to use FACET', 'Short video tutorials for every portal')}
-  <div class="alert alert--info">The demo clip is a placeholder. Replace <code>assets/video/facet-overview.mp4</code> with your recorded walkthrough; captions are already provided.</div>
   <div class="tutorial-tabs" role="tablist" aria-label="Tutorial role">
     <button class="tutorial-tab is-active" type="button" role="tab" aria-selected="true" data-tutorial="student">For students</button>
     <button class="tutorial-tab" type="button" role="tab" aria-selected="false" data-tutorial="faculty">For faculty</button>
