@@ -121,3 +121,9 @@ Myka Eleanee Belbestre, Al Shaikh Baguinsodon.
 - **Kept / changed:** **Rejected the paid database.** The corrected `render.yaml` defines one free web service using the existing `DB_DRIVER=memory` option. The MySQL implementation and schema were left intact; external MySQL is documented as an optional, approval-required step.
 - **Why:** The user did not authorize paid services, and Render does not offer free MySQL. Free-only deployment is honest about data resets, while preserving all FACET code and database work for a later authorized upgrade.
 
+### Entry 20 — Tutorial video replacement (Submission)
+- **Asked:** Replace the placeholder tutorial notice and MP4 path with the supplied recorded walkthrough.
+- **AI gave:** Copy the supplied MP4 to `client/assets/video/facet-overview.mp4`, remove the notice from the page generator, regenerate all pages, and update the media documentation.
+- **Kept / changed:** Used the supplied 45-second HD video and kept the existing WAV narration and English WebVTT captions. Changed documentation rows that still called the MP4 a placeholder or said ffmpeg was unavailable.
+- **Why:** The tutorial requirement now uses a real recorded video, and the submitted PDF no longer contradicts the shipped files.
+

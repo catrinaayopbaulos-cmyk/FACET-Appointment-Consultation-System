@@ -124,7 +124,7 @@
   </ol>
 
   <h3>1.4 Scope and limitations</h3>
-  <p>The system covers booking, approval, decline, check-in, queue calling, notifications, reports, a tutorial center, a user guide, registration, and login. It deliberately does not process online payments, send email or SMS, provide a native mobile app, sync with an external calendar, or deploy to a public host. The service fee field is ₱0.00 and exists only to demonstrate correct Philippine-peso formatting and report aggregation.</p>
+  <p>The system covers booking, approval, decline, check-in, queue calling, notifications, reports, a tutorial center with a recorded video walkthrough, a user guide, registration, and login. It deliberately does not process online payments, send email or SMS, provide a native mobile app, or sync with an external calendar. Render deployment configuration is documented in <code>docs/RENDER_DEPLOYMENT.md</code>. The service fee field is ₱0.00 and exists only to demonstrate correct Philippine-peso formatting and report aggregation.</p>
 
   <h3>1.5 Tech stack</h3>
   <table>
@@ -158,7 +158,7 @@
       <tr><td>11</td><td>MySQL persistence</td><td>Five related tables, foreign keys, status enums, and a repeatable seed script.</td><td>6</td></tr>
       <tr><td>12</td><td>Registration and login</td><td>bcrypt hashing, HttpOnly JWT cookie, role redirects, logout, and 403 ownership enforcement.</td><td>6</td></tr>
       <tr><td>13</td><td>Design audit</td><td>Repeatable check for palette drift, inline colors, !important, shared shell, and MVC separation.</td><td>4</td></tr>
-      <tr><td>14</td><td>Tutorial and user guide</td><td>Audio overview with captions and a written role-by-role guide.</td><td>1, 4</td></tr>
+      <tr><td>14</td><td>Tutorial and user guide</td><td>Recorded video walkthrough with captions and a written role-by-role guide.</td><td>1, 4</td></tr>
     </tbody>
   </table>
 </section>
@@ -173,7 +173,7 @@
     <tbody>
       <tr><td>Semantic HTML5 pages: list, detail, create/edit form, login/register</td><td>Yes</td><td>client/*.html; scripts/build-pages.mjs</td></tr>
       <tr><td>Responsive CSS</td><td>Yes</td><td>client/css/layout.css; client/css/pages.css</td></tr>
-      <tr><td>At least one image and one video/audio element with alt text or captions</td><td>Yes</td><td>client/how-to-use.html; assets/media/facet-overview.wav, .vtt</td></tr>
+      <tr><td>At least one image and one video/audio element with alt text or captions</td><td>Yes</td><td>client/how-to-use.html; assets/video/facet-overview.mp4, .wav, .vtt</td></tr>
       <tr><td>JavaScript loaded as ES modules (type="module")</td><td>Yes</td><td>client/js/main.js; every generated page</td></tr>
       <tr><td>ES6+ syntax: let/const, arrow functions, template literals, destructuring, import/export</td><td>Yes</td><td>client/js/main.js; client/js/modules/*.js</td></tr>
       <tr><td>Form prevalidation with inline error messages</td><td>Yes</td><td>client/js/modules/logic.js; views/BookingFormView.js; views/AuthFormView.js</td></tr>
@@ -189,7 +189,7 @@
     <thead><tr><th>Media file</th><th>Type and format</th><th>Why this format</th></tr></thead>
     <tbody>
       <tr><td>facet-logo.png</td><td>Image, PNG</td><td>Transparent logo that scales in the shared header and footer.</td></tr>
-      <tr><td>facet-overview.mp4</td><td>Video, MP4 placeholder path</td><td>Keeps the required <code>&lt;video&gt;</code> element in the tutorial without committing a large binary we cannot produce faithfully.</td></tr>
+      <tr><td>facet-overview.mp4</td><td>Video, MP4 (45 s)</td><td>Team-supplied HD walkthrough used in the tutorial's <code>&lt;video&gt;</code> element with English captions.</td></tr>
       <tr><td>facet-overview.wav</td><td>Audio, WAV</td><td>Generated narration used as the working tutorial media source.</td></tr>
       <tr><td>facet-overview.vtt</td><td>Captions, WebVTT</td><td>Plain-text captions so the media element is accessible.</td></tr>
     </tbody>
@@ -229,7 +229,7 @@ resolveGateway().then(gateway =&gt; controller.init(gateway));</pre>
     <tbody>
       <tr><td>V2 contained three conflicting palette definitions and many local overrides.</td><td>Treated the user-supplied five-color palette as authoritative and centralized it in one design-system file.</td></tr>
       <tr><td>Sixteen hand-written pages would duplicate headers and sidebars.</td><td>Added a page generator so every page is produced from the same shell function.</td></tr>
-      <tr><td>No ffmpeg was available to create an MP4 tutorial.</td><td>Kept an MP4 element path, generated a WAV narration, and wrote WebVTT captions.</td></tr>
+      <tr><td>A recorded HD MP4 walkthrough was needed without ffmpeg.</td><td>Used the team-supplied 45-second MP4 directly, with the WAV narration and WebVTT captions retained for accessibility.</td></tr>
     </tbody>
   </table>
 </section>
