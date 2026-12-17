@@ -18,8 +18,8 @@
 
 - [x] Create the GitHub repository and set `origin`.
 - [x] Insert the repository URL in `README.md` and `docs/PROJECT_DOCUMENTATION.html`, then regenerate the PDF.
-- [ ] Push `master` and all six tags from the repo owner's GitHub account.
-- [ ] Confirm that each member's commits appear under their own GitHub account.
+- [x] Push `master` and all six tags from the repo owner's GitHub account.
+- [x] Confirm that each member's commits appear under their own GitHub account; Al Shaikh Baguinsodon has no account and is documented in `AI_LOG.md`.
 - [ ] Have each member review, confirm and sign the peer evaluation forms.
 - [ ] Have each member sign the certification page, then regenerate the documentation PDF.
 - [x] Paste the tagged commit links into section headers of `PROJECT_DOCUMENTATION.html` and regenerate the PDF.
