@@ -8,13 +8,14 @@
 - [x] Pure client logic, MVC, review audit, Express REST API, MySQL and auth.
 - [x] `npm test`: 27 tests pass.
 - [x] `npm run audit`: 16 pages, 3 stylesheets, 19 modules, 0 problems.
-- [x] AI log with 20 recorded decisions, including rejected AI suggestions.
+- [x] AI log with 21 recorded decisions, including rejected AI suggestions.
 - [x] Template-based project documentation PDF (30 page objects).
 - [x] Peer evaluation PDF with one form for each of the five members.
 - [x] Real screenshots for Figures 1–6.
 - [x] Recorded 45-second MP4 walkthrough replaces the tutorial placeholder; notice removed from source and generated page.
 - [x] VS Code workspace file, settings and extension recommendations; open `FACET-Appointment-Consultation-System.code-workspace`.
 - [x] Verified free-only Render Blueprint and safe database initializer for combined frontend/backend deployment; no paid service configured.
+- [x] Live free Render deployment verified at https://facet-consultation-system.onrender.com (health, pages, tutorial video and captions).
 
 ## Requires the repo owner / members outside this workspace
 
@@ -25,7 +26,7 @@
 - [ ] Have each member review, confirm and sign the peer evaluation forms.
 - [ ] Have each member sign the certification page, then regenerate the documentation PDF.
 - [x] Paste the tagged commit links into section headers of `PROJECT_DOCUMENTATION.html` and regenerate the PDF.
-- [ ] Apply the free-only `render.yaml` through Render New Blueprint, then fill the deployed URL field. Data resets are expected on the free plan.
+- [x] Applied the free-only `render.yaml` through Render New Blueprint. Live URL: https://facet-consultation-system.onrender.com. Data resets are expected on the free plan.
 
 ## Local verification commands
 

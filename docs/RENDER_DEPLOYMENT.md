@@ -2,10 +2,10 @@
 
 ## Current status
 
-The Blueprint and application were inspected locally. The free-only
-configuration is verified below, but **nothing was deployed and no paid service
-was created or activated**. A Render account is still required for the final
-publish step.
+The Blueprint was applied from `master` by the repository owner. The live
+service is **https://facet-consultation-system.onrender.com** and its
+`/api/health` endpoint was verified on December 18, 2026. No paid service was
+created or activated.
 
 ## 1. Verified `render.yaml`
 
@@ -94,7 +94,7 @@ other paid add-on is configured.
    Blueprint form or repository.
 6. Click **Apply Blueprint**.
 7. Wait for the web service to become **Live**.
-8. Render will display the public URL, normally
+8. Render displays the public URL. For this project it is
    `https://facet-consultation-system.onrender.com`.
 
 If Render shows any extra paid service, stop and check that the selected
@@ -105,9 +105,10 @@ Blueprint is from `master` and contains the current `render.yaml`.
 Open these URLs:
 
 ```text
-<deployed-url>/api/health
-<deployed-url>/index.html
-<deployed-url>/login.html
+https://facet-consultation-system.onrender.com/api/health
+https://facet-consultation-system.onrender.com/index.html
+https://facet-consultation-system.onrender.com/login.html
+https://facet-consultation-system.onrender.com/how-to-use.html
 ```
 
 Expected health response on the free Blueprint:
@@ -162,6 +163,8 @@ Test login, then open a role dashboard. The cookie should be `HttpOnly` and
 
 ## 8. After deployment
 
-Copy the real `onrender.com` URL into `README.md` and the title page of
-`docs/PROJECT_DOCUMENTATION.html`, regenerate the PDF, commit and push. No live
-URL exists yet because deployment has not been performed from this workspace.
+The real URL is recorded in `README.md` and on the title page of
+`docs/PROJECT_DOCUMENTATION.html`; the PDF was regenerated on December 18, 2026.
+The live `/api/health`, `/index.html`, `/login.html`, `/how-to-use.html`, MP4
+tutorial and VTT captions all returned HTTP 200. The free plan still uses
+`DB_DRIVER=memory`, so data resets on restart; no paid service was created.

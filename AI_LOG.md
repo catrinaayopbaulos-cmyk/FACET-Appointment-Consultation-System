@@ -127,3 +127,9 @@ Myka Eleanee Belbestre, Al Shaikh Baguinsodon.
 - **Kept / changed:** Used the supplied 45-second HD video and kept the existing WAV narration and English WebVTT captions. Changed documentation rows that still called the MP4 a placeholder or said ffmpeg was unavailable.
 - **Why:** The tutorial requirement now uses a real recorded video, and the submitted PDF no longer contradicts the shipped files.
 
+### Entry 21 — Live Render URL (Deployment)
+- **Asked:** Insert the supplied Render URL into the submission files after the Blueprint was applied.
+- **AI gave:** Update `README.md`, the documentation title page, deployment notes, and the final checklist, then regenerate the PDF.
+- **Kept / changed:** Recorded `https://facet-consultation-system.onrender.com` and verified `/api/health`, `/index.html`, `/login.html`, `/how-to-use.html`, the MP4 tutorial and the VTT captions over HTTPS. Kept `DB_DRIVER=memory` and the no-paid-services decision unchanged.
+- **Why:** The deployed URL is now part of the submitted evidence, while the free-plan data-reset limitation remains honestly documented.
+
