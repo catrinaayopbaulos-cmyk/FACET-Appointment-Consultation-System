@@ -41,7 +41,7 @@ export function createApp({ store = createMemoryStore(), staticDir = CLIENT_DIR 
 export function startServer({ port = Number(process.env.PORT) || 3000, store = createStoreFromEnv() } = {}) {
   const app = createApp({ store });
   const server = app.listen(port, () => {
-    console.log(`FACET API listening on http://localhost:${server.address().port}`);
+    console.log(`FACET API listening on port ${server.address().port}`);
   });
   return server;
 }

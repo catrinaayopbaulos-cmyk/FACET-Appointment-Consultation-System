@@ -1,7 +1,12 @@
-# Render Blueprint for the FACET Appointment Consultation System.
-# One Node web service serves BOTH the frontend (express.static) and the API.
-# The MySQL private service is paid and uses a persistent disk. Render docs:
-# https://render.com/docs/deploy-mysql and https://render.com/docs/blueprint-spec
+# FACET Appointment Consultation System — FREE-only Render Blueprint
+#
+# ONE Node web service serves BOTH the frontend (client/) and the backend
+# REST API (/api). No paid service, paid database or paid add-on is defined.
+#
+# Render does not offer a free MySQL instance. To stay within the free plan,
+# this Blueprint uses the project's existing DB_DRIVER=memory mode. The MySQL
+# implementation and database/schema.sql are unchanged and remain available
+# for a separately authorized paid or external MySQL host.
 
 previews:
   generation: off
@@ -12,6 +17,8 @@ services:
     runtime: node
     plan: free
     region: oregon
+    repo: https://github.com/catrinaayopbaulos-cmyk/FACET-Appointment-Consultation-System
+    branch: master
     buildCommand: npm ci
     startCommand: npm run start:render
     healthCheckPath: /api/health
@@ -19,47 +26,8 @@ services:
       - key: NODE_ENV
         value: production
       - key: DB_DRIVER
-        value: mysql
-      - key: DB_HOST
-        fromService:
-          type: pserv
-          name: facet-consultation-mysql
-          property: host
-      - key: DB_PORT
-        fromService:
-          type: pserv
-          name: facet-consultation-mysql
-          property: port
-      - key: DB_NAME
-        value: facet_appointments
-      - key: DB_USER
-        value: facet_user
-      - key: DB_PASSWORD
-        fromService:
-          type: pserv
-          name: facet-consultation-mysql
-          envVarKey: MYSQL_PASSWORD
+        value: memory
       - key: JWT_SECRET
         generateValue: true
       - key: SESSION_COOKIE_NAME
         value: facet_token
-
-  - type: pserv
-    name: facet-consultation-mysql
-    runtime: docker
-    repo: https://github.com/render-examples/mysql
-    plan: 0.5c-512mb
-    region: oregon
-    envVars:
-      - key: MYSQL_DATABASE
-        value: facet_appointments
-      - key: MYSQL_USER
-        value: facet_user
-      - key: MYSQL_PASSWORD
-        generateValue: true
-      - key: MYSQL_ROOT_PASSWORD
-        generateValue: true
-    disk:
-      name: facet-mysql-data
-      mountPath: /var/lib/mysql
-      sizeGB: 10
