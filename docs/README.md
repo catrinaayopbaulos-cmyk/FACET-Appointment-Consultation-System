@@ -19,7 +19,7 @@
 | `ACTIVITY_API.md` | 5 | REST layer, endpoints, middleware order and verification |
 | `requests.http` | 5 | Ready-to-run endpoint requests including failure cases |
 | `ACTIVITY_DB.md` | 6 | MySQL schema rationale, data model, auth and authorization |
-| `RENDER_DEPLOYMENT.md` | Deployment | Combined frontend/backend deployment on Render |
+| `RENDER_DEPLOYMENT.md` | Deployment | Verified free-only combined frontend/backend deployment on Render |
 | `screenshots/*.png` | 1–6 | Real browser captures used as figures in the PDF |
 
 Regenerate the PDFs after editing the HTML sources with headless Edge:

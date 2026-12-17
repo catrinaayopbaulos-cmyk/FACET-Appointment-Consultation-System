@@ -93,14 +93,16 @@ docs/            project documentation, audit, peer evaluation
 - [Activity 6 database and auth notes](docs/ACTIVITY_DB.md)
 - [Activity 5 API notes](docs/ACTIVITY_API.md)
 - [Activity 4 audit notes](docs/ACTIVITY_AUDIT.md)
-- [AI log](AI_LOG.md) — 18 recorded decisions.
+- [AI log](AI_LOG.md) — 19 recorded decisions.
 
 Repository URL: https://github.com/catrinaayopbaulos-cmyk/FACET-Appointment-Consultation-System.git
 
 ## Deployment
 
 Render deployment instructions are in [docs/RENDER_DEPLOYMENT.md](docs/RENDER_DEPLOYMENT.md).
-`render.yaml` deploys one Node web service that serves both the frontend and
-the `/api` backend, plus a private MySQL service with a persistent disk.
+`render.yaml` defines one **free** Node web service that serves both the frontend
+and the `/api` backend. It uses the existing memory driver because Render has no
+free MySQL instance; the MySQL code and schema are unchanged and remain available
+for a separately authorized paid or external host.
 
 Deployed URL: **pending**.

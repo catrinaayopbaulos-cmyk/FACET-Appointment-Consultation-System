@@ -115,3 +115,9 @@ Myka Eleanee Belbestre, Al Shaikh Baguinsodon.
 - **Kept / changed:** Chose one Render Node web service because Express already serves the frontend; added a Blueprint with a private MySQL service and a safe initializer.
 - **Why:** A single origin avoids CORS and cross-site cookie problems, and the initializer seeds only an empty database so redeploys do not erase data.
 
+### Entry 19 — Free-only Blueprint correction (Deployment)
+- **Asked:** Verify the project before deployment without using paid instances, paid databases or paid external services.
+- **AI gave:** A Blueprint containing a free web service plus a paid MySQL private service.
+- **Kept / changed:** **Rejected the paid database.** The corrected `render.yaml` defines one free web service using the existing `DB_DRIVER=memory` option. The MySQL implementation and schema were left intact; external MySQL is documented as an optional, approval-required step.
+- **Why:** The user did not authorize paid services, and Render does not offer free MySQL. Free-only deployment is honest about data resets, while preserving all FACET code and database work for a later authorized upgrade.
+
