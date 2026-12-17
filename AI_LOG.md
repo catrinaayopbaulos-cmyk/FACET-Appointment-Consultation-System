@@ -73,3 +73,21 @@ Myka Eleanee Belbestre, Al Shaikh Baguinsodon.
 - **Kept / changed:** Kept the ephemeral-port approach. The first run exposed a real bug: `JSON.parse(undefined)` produced a 500 when a deleted appointment was fetched. We fixed the memory store's `clone` helper to preserve `null`/`undefined`, turning the response into the intended 404.
 - **Why:** This is an example of a bug found by running the AI-assisted code rather than by reading it.
 
+### Entry 12 — MySQL driver choice (Activity 6)
+- **Asked:** How should the REST store be backed by MySQL while keeping the gateway contract from Activity 5?
+- **AI gave:** Two options: an ORM such as Sequelize, or direct SQL through `mysql2`.
+- **Kept / changed:** Chose direct `mysql2` with explicit SQL. Rejected the ORM because the rubric asks us to explain the code, and an abstraction layer would hide the queries and transactions. Added `SELECT ... FOR UPDATE` around check-in and queue calls.
+- **Why:** The team can explain every query, and queue operations remain atomic.
+
+### Entry 13 — Session storage (Activity 6)
+- **Asked:** Where should the login token be stored in the browser?
+- **AI gave:** A `localStorage` token sent in an `Authorization` header.
+- **Kept / changed:** **Rejected.** Used an HttpOnly JWT cookie with `SameSite=Lax` and `credentials: 'same-origin'` in the API gateway.
+- **Why:** `localStorage` is readable by any script on the page; an HttpOnly cookie reduces the impact of an XSS mistake. The AI answer also would have required rewriting every gateway call.
+
+### Entry 14 — Role-aware redirect (Activity 6)
+- **Asked:** After login, how should each role land on the right dashboard?
+- **AI gave:** Store the role in `localStorage` and read it on the next page.
+- **Kept / changed:** Used the role returned by `/api/session`, which is derived from the signed cookie, and added `dashboardFor(role)` in the controller.
+- **Why:** The client should not be able to grant itself a role by editing browser storage.
+

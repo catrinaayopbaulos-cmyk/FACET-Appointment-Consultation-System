@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import asyncHandler from '../utils/async-handler.js';
+import { requireRole } from '../middleware/auth.js';
 import { validateAvailability } from '../../client/js/modules/logic.js';
 
 export default function availabilityRoutes(store) {
@@ -9,12 +10,10 @@ export default function availabilityRoutes(store) {
     res.json(await store.listAvailability());
   }));
 
-  router.post('/', asyncHandler(async (req, res) => {
+  router.post('/', requireRole('faculty', 'secretary', 'admin'), asyncHandler(async (req, res) => {
     const values = validateAvailability(req.body, new Date());
-    const created = await store.createAvailability({
-      ...values,
-      facultyId: Number(req.body.facultyId) || 1
-    });
+    const facultyId = req.user.facultyId || Number(req.body.facultyId) || 1;
+    const created = await store.createAvailability({ ...values, facultyId });
     res.status(201).json(created);
   }));
 

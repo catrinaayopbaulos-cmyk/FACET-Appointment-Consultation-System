@@ -75,6 +75,11 @@ export async function loadSession(gateway) {
   }
 }
 
+export function clearUser() {
+  state.user = null;
+  publish('user', null);
+}
+
 export async function addAppointment(values, gateway) {
   const created = await gateway.createAppointment(values);
   setState({ appointments: [created, ...state.appointments] }, 'appointments');

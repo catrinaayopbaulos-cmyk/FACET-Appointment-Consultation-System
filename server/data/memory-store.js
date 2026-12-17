@@ -4,6 +4,7 @@
  * It is the zero-configuration driver used for REST API demonstrations and
  * automated tests. Activity 6 adds a MySQL driver with the identical API.
  */
+import bcrypt from 'bcryptjs';
 import { HttpError } from '../utils/http-error.js';
 
 const OFFICE = 'Faculty of Computing, Engineering, and Technology (FACET)';
@@ -36,12 +37,15 @@ function seedData() {
       { id: 105, studentName: 'Luis P. Garcia', studentId: '2026-0005', courseYear: 'BSCS 4th year', email: 'luis@dorsu.edu.ph', facultyId: 3, facultyName: 'Dr. Clarita Ong', office: OFFICE, date: day(-1), time: '15:30', concern: 'Schedule conflict with class.', status: 'Declined', serviceFee: 0, queueNumber: null, queueStatus: null, counter: null }
     ],
     notifications: [
-      { id: 1, title: 'Appointment approved', body: 'Your request with Dr. Ana Reyes is approved.', isRead: false },
-      { id: 2, title: 'Check-in reminder', body: 'Check in on the date of your appointment.', isRead: false },
-      { id: 3, title: 'Welcome to FACET', body: 'Your account is ready to use.', isRead: true }
+      { id: 1, userId: 1, title: 'Appointment approved', body: 'Your request with Dr. Ana Reyes is approved.', isRead: false },
+      { id: 2, userId: 1, title: 'Check-in reminder', body: 'Check in on the date of your appointment.', isRead: false },
+      { id: 3, userId: 1, title: 'Welcome to FACET', body: 'Your account is ready to use.', isRead: true }
     ],
     users: [
-      { id: 1, fullName: 'Juan D. Cruz', email: 'juan@dorsu.edu.ph', studentId: '2026-0001', role: 'student', passwordHash: 'demo-only' }
+      { id: 1, fullName: 'Juan D. Cruz', email: 'juan@dorsu.edu.ph', studentId: '2026-0001', role: 'student', facultyId: null, passwordHash: bcrypt.hashSync('Facet@2026', 8) },
+      { id: 2, fullName: 'Dr. Ana Reyes', email: 'ana.reyes@dorsu.edu.ph', studentId: 'EMP-0001', role: 'faculty', facultyId: 1, passwordHash: bcrypt.hashSync('Facet@2026', 8) },
+      { id: 3, fullName: 'Maria L. Santos', email: 'maria@dorsu.edu.ph', studentId: '2026-0002', role: 'student', facultyId: null, passwordHash: bcrypt.hashSync('Facet@2026', 8) },
+      { id: 4, fullName: 'FACET Secretary', email: 'secretary@dorsu.edu.ph', studentId: 'EMP-0002', role: 'secretary', facultyId: null, passwordHash: bcrypt.hashSync('Facet@2026', 8) }
     ]
   };
 }
@@ -55,11 +59,18 @@ export function createMemoryStore() {
   return {
     driver: 'memory',
 
-    async listAppointments() { return clone(data.appointments); },
+    async listAppointments(scope = null) {
+      let rows = [...data.appointments];
+      if (scope?.role === 'student') rows = rows.filter(item => item.studentId === scope.studentId);
+      if (scope?.role === 'faculty') rows = rows.filter(item => item.facultyId === scope.facultyId);
+      return clone(rows);
+    },
     async listFaculty() { return clone(data.faculty); },
     async getFaculty(id) { return clone(data.faculty.find(item => item.id === Number(id))) || null; },
     async listAvailability() { return clone(data.availability); },
-    async listNotifications() { return clone(data.notifications); },
+    async listNotifications(userId = null) {
+      return clone(userId ? data.notifications.filter(item => item.userId === userId) : data.notifications);
+    },
     async getQueue() { return clone(data.appointments.filter(item => item.queueNumber)); },
     async getSession() { return clone(data.user); },
 
@@ -130,8 +141,8 @@ export function createMemoryStore() {
         checkedInAt: new Date().toISOString()
       });
       data.notifications.unshift({
-        id: nextId(data.notifications), title: 'Checked in',
-        body: `Your queue number is ${record.queueNumber}.`, isRead: false
+        id: nextId(data.notifications), userId: record.userId || null,
+        title: 'Checked in', body: `Your queue number is ${record.queueNumber}.`, isRead: false
       });
       return clone(record);
     },
@@ -163,8 +174,9 @@ export function createMemoryStore() {
       return clone(current);
     },
 
-    async markNotificationsRead() {
-      data.notifications = data.notifications.map(item => ({ ...item, isRead: true }));
+    async markNotificationsRead(userId = null) {
+      data.notifications = data.notifications.map(item =>
+        (!userId || item.userId === userId) ? { ...item, isRead: true } : item);
     }
   };
 }

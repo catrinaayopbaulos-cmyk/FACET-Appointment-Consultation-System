@@ -6,9 +6,12 @@ import notificationRoutes from './notifications.js';
 import queueRoutes from './queue.js';
 import reportRoutes from './reports.js';
 import authRoutes from './auth.js';
+import { attachUser } from '../middleware/auth.js';
 
 export default function apiRoutes(store) {
   const router = Router();
+
+  router.use(attachUser);
 
   router.get('/health', (req, res) => res.json({
     ok: true,
@@ -25,9 +28,7 @@ export default function apiRoutes(store) {
   router.use('/reports', reportRoutes(store));
   router.use('/auth', authRoutes(store));
 
-  router.get('/session', async (req, res, next) => {
-    try { res.json(await store.getSession()); } catch (error) { next(error); }
-  });
+  router.get('/session', (req, res) => res.json(req.user || null));
 
   return router;
 }

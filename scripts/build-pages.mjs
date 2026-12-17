@@ -29,7 +29,9 @@ const header = (active = '') => `
       ${navLink('queue.html', 'Queue Display', active === 'queue')}
     </nav>
     <div class="header-actions">
-      <a class="btn btn--ghost" href="login.html">Sign in</a>
+      <span class="header-actions__user is-hidden" id="sessionLabel"></span>
+      <a class="btn btn--ghost" href="login.html" id="signInLink">Sign in</a>
+      <button class="btn btn--ghost is-hidden" type="button" id="signOutBtn">Sign out</button>
       <a class="btn btn--primary" href="appointment-booking.html">Book an appointment</a>
     </div>
   </header>`;

@@ -16,6 +16,7 @@ import notFoundHandler from './middleware/not-found.js';
 import errorHandler from './middleware/error-handler.js';
 import apiRoutes from './routes/index.js';
 import { createMemoryStore } from './data/memory-store.js';
+import { createStoreFromEnv } from './data/index.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CLIENT_DIR = path.resolve(__dirname, '../client');
@@ -37,7 +38,7 @@ export function createApp({ store = createMemoryStore(), staticDir = CLIENT_DIR 
   return app;
 }
 
-export function startServer({ port = Number(process.env.PORT) || 3000, store } = {}) {
+export function startServer({ port = Number(process.env.PORT) || 3000, store = createStoreFromEnv() } = {}) {
   const app = createApp({ store });
   const server = app.listen(port, () => {
     console.log(`FACET API listening on http://localhost:${server.address().port}`);

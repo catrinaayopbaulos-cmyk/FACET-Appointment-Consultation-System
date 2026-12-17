@@ -48,6 +48,7 @@ class Controller {
 
     this.createViews();
     this.wireViews();
+    document.getElementById('signOutBtn')?.addEventListener('click', () => this.logout());
     this.renderAll();
 
     model.loadSession(gateway);
@@ -183,7 +184,33 @@ class Controller {
     document.querySelectorAll('.brand__tag').forEach(el => {
       el.textContent = user ? `${user.role} · FACET` : 'Appointment Consultation System';
     });
+
+    const sessionLabel = document.getElementById('sessionLabel');
+    const signIn = document.getElementById('signInLink');
+    const signOut = document.getElementById('signOutBtn');
+    if (sessionLabel) sessionLabel.textContent = user ? `${label} · ${user.role}` : '';
+    sessionLabel?.classList.toggle('is-hidden', !user);
+    signIn?.classList.toggle('is-hidden', Boolean(user));
+    signOut?.classList.toggle('is-hidden', !user);
+
     if (user) this.toast.render({ message: `Signed in as ${label}.` });
+  }
+
+  dashboardFor(role) {
+    if (role === 'faculty') return 'faculty-dashboard.html';
+    if (role === 'secretary' || role === 'admin') return 'secretary-dashboard.html';
+    return 'student-dashboard.html';
+  }
+
+  async logout() {
+    try {
+      await this.gateway.logout();
+    } catch {
+      // The local session is cleared even if the network request fails.
+    }
+    model.clearUser();
+    this.toast.render({ message: 'Signed out.', kind: 'success' });
+    window.setTimeout(() => { location.href = 'index.html'; }, 400);
   }
 
   // ---------- User actions -> model ----------------------------------------
@@ -222,10 +249,12 @@ class Controller {
     this.views.login.clearErrors();
     try {
       const validated = validateLogin(values);
-      await this.gateway.login(validated);
+      const session = await this.gateway.login(validated);
       await model.loadSession(this.gateway);
       this.toast.render({ message: 'Signed in successfully.', kind: 'success' });
-      window.setTimeout(() => { location.href = 'student-dashboard.html'; }, 600);
+      window.setTimeout(() => {
+        location.href = this.dashboardFor(session?.user?.role || model.getState().user?.role);
+      }, 600);
     } catch (error) {
       if (error instanceof ValidationError) this.views.login.showError(error);
       else this.views.login.showError({ field: 'password', message: error.message });
@@ -237,10 +266,12 @@ class Controller {
     try {
       const validated = validateRegistration(values);
       await this.gateway.register(validated);
-      await this.gateway.login({ email: validated.email, password: validated.password });
+      const session = await this.gateway.login({ email: validated.email, password: validated.password });
       await model.loadSession(this.gateway);
       this.toast.render({ message: 'Account created. Welcome to FACET!', kind: 'success' });
-      window.setTimeout(() => { location.href = 'student-dashboard.html'; }, 600);
+      window.setTimeout(() => {
+        location.href = this.dashboardFor(session?.user?.role || validated.role);
+      }, 600);
     } catch (error) {
       if (error instanceof ValidationError) this.views.register.showError(error);
       else this.views.register.showError({ field: 'email', message: error.message });

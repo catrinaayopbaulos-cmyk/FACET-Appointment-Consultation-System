@@ -48,6 +48,12 @@
 
 .header-actions { display: flex; align-items: center; gap: var(--space-2); flex-shrink: 0; }
 .header-actions .btn { min-height: 38px; }
+.header-actions__user {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-muted);
+  padding-right: var(--space-1);
+}
 
 .menu-toggle {
   display: none;
@@ -252,7 +258,7 @@
 
 @media (max-width: 600px) {
   .feature-grid, .step-list { grid-template-columns: 1fr; }
-  .header-actions .btn--ghost { display: none; }
+  #signInLink { display: none; }
   .hero__stats { gap: var(--space-4); }
   .page-heading { align-items: flex-start; }
 }
