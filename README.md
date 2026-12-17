@@ -87,4 +87,4 @@ docs/            project documentation, audit, peer evaluation
 - [Activity 4 audit notes](docs/ACTIVITY_AUDIT.md)
 - [AI log](AI_LOG.md) — 17 recorded decisions.
 
-Repository URL: **pending** (no remote configured in this workspace).
+Repository URL: https://github.com/catrinaayopbaulos-cmyk/FACET-Appointment-Consultation-System.git

@@ -16,13 +16,13 @@
 
 ## Requires the repo owner / members outside this workspace
 
-- [ ] Create the GitHub repository and set `origin`.
-- [ ] Replace `[REPO_URL]` in `README.md` and `docs/PROJECT_DOCUMENTATION.html`, then regenerate the PDF.
+- [x] Create the GitHub repository and set `origin`.
+- [x] Insert the repository URL in `README.md` and `docs/PROJECT_DOCUMENTATION.html`, then regenerate the PDF.
 - [ ] Push `master` and all six tags from the repo owner's GitHub account.
 - [ ] Confirm that each member's commits appear under their own GitHub account.
 - [ ] Have each member review, confirm and sign the peer evaluation forms.
 - [ ] Have each member sign the certification page, then regenerate the documentation PDF.
-- [ ] Paste the tagged commit links into section headers of `PROJECT_DOCUMENTATION.html` and regenerate the PDF.
+- [x] Paste the tagged commit links into section headers of `PROJECT_DOCUMENTATION.html` and regenerate the PDF.
 - [ ] Optional: deploy the app and fill the deployed URL field.
 
 ## Local verification commands
