@@ -61,3 +61,15 @@ Myka Eleanee Belbestre, Al Shaikh Baguinsodon.
 - **Kept / changed:** Kept the automated audit and the review table. Two reported failures came from palette colors mentioned in comments and the word "document" in a comment; we changed the checker to strip comments before testing. The genuine failure was `.is-hidden { display: none !important; }`; we removed the `!important` and rely on the ordered stylesheets.
 - **Why:** The audit must be trustworthy: it should catch real theme drift without producing noise that makes students ignore it.
 
+### Entry 10 — REST API design (Activity 5)
+- **Asked:** Build an Express API that reuses the Activity 2 rules and can be consumed by the existing MVC views without rewriting them.
+- **AI gave:** `server/app.js`, one router per resource, injected memory store, centralized error handler, and `client/js/modules/api-gateway.js` with the same method names as `demo-gateway.js`.
+- **Kept / changed:** Kept the layering and gateway mirroring. Changed the AI's first `client/js/modules/api-gateway.js` draft, which called `fetch` directly inside each view; we routed every request through one gateway and added a health probe with a localStorage fallback for offline previews.
+- **Why:** The rubric requires a client/server separation; keeping `fetch` in one module preserves the MVC boundaries established in Activity 3.
+
+### Entry 11 — API verification (Activity 5)
+- **Asked:** Test the REST layer without relying on MySQL credentials being available on every machine.
+- **AI gave:** A `node:test` suite that starts Express on port 0 and calls the endpoints with `fetch`.
+- **Kept / changed:** Kept the ephemeral-port approach. The first run exposed a real bug: `JSON.parse(undefined)` produced a 500 when a deleted appointment was fetched. We fixed the memory store's `clone` helper to preserve `null`/`undefined`, turning the response into the intended 404.
+- **Why:** This is an example of a bug found by running the AI-assisted code rather than by reading it.
+

@@ -1,0 +1,93 @@
+@base = http://localhost:3000/api
+
+### Health check
+GET {{base}}/health
+
+### Faculty directory
+GET {{base}}/faculty
+
+### Faculty profile
+GET {{base}}/faculty/1
+
+### Availability slots
+GET {{base}}/availability
+
+### Add an availability slot
+POST {{base}}/availability
+Content-Type: application/json
+
+{
+  "date": "2026-12-22",
+  "startTime": "08:00",
+  "endTime": "11:00",
+  "maxSlots": 4,
+  "facultyId": 1
+}
+
+### List appointments
+GET {{base}}/appointments
+
+### Create an appointment
+POST {{base}}/appointments
+Content-Type: application/json
+
+{
+  "studentName": "Juan D. Cruz",
+  "studentId": "2026-0001",
+  "courseYear": "BSCS 3rd year",
+  "email": "juan@dorsu.edu.ph",
+  "facultyId": "1",
+  "office": "Faculty of Computing, Engineering, and Technology (FACET)",
+  "date": "2026-12-22",
+  "time": "09:30",
+  "concern": "I would like to discuss my thesis proposal."
+}
+
+### Approve an appointment
+PATCH {{base}}/appointments/103
+Content-Type: application/json
+
+{ "status": "Approved" }
+
+### Check in (student receives a queue number)
+POST {{base}}/appointments/103/check-in
+
+### Public queue display
+GET {{base}}/queue
+
+### Call the next student
+POST {{base}}/queue/call-next
+
+### Complete the current transaction
+POST {{base}}/queue/complete
+
+### Notifications
+GET {{base}}/notifications
+
+### Mark all notifications as read
+PATCH {{base}}/notifications/read
+
+### Report summary
+GET {{base}}/reports/summary
+
+### Register (Activity 6)
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Juan D. Cruz",
+  "email": "juan@dorsu.edu.ph",
+  "studentId": "2026-0001",
+  "role": "student",
+  "password": "Facet@2026",
+  "confirmPassword": "Facet@2026"
+}
+
+### Sign in (Activity 6)
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "juan@dorsu.edu.ph", "password": "Facet@2026" }
+
+### Current session
+GET {{base}}/session

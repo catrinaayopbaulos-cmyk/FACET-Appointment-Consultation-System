@@ -9,7 +9,7 @@
  */
 
 import { controller } from './modules/controller.js';
-import { demoGateway } from './modules/demo-gateway.js';
+import { resolveGateway } from './modules/api-gateway.js';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -26,6 +26,6 @@ function wireNavigation() {
 
 wireNavigation();
 
-// Until Activity 5 the demo gateway supplies data. The ?demo=1 flag keeps
-// this offline preview available after the REST gateway becomes the default.
-controller.init(demoGateway);
+// Activity 5: prefer the Express REST API; fall back to the Activity 3 demo
+// gateway when the API is not running. ?demo=1 forces the offline preview.
+resolveGateway().then(gateway => controller.init(gateway));
