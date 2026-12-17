@@ -23,7 +23,7 @@ after any future change.
 
 ## Design consistency audit (strict requirement 8)
 
-`npm run audit` inspects **16 pages, 3 stylesheets and 18 JavaScript modules**.
+`npm run audit` inspects **16 pages, 3 stylesheets and 19 JavaScript modules**.
 Current result: **0 problems**.
 
 It verifies that:

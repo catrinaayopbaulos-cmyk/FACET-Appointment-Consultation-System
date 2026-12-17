@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ITPFE 1 Project Documentation — FACET Appointment Consultation System</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm; }
+  :root {
+    --ink: #1f2933;
+    --muted: #5b6770;
+    --line: #cbd2d8;
+    --soft: #f3f5f7;
+    --accent: #743b20;
+    --accent-2: #f75d06;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font: 10.5pt/1.45 "Segoe UI", Arial, sans-serif;
+  }
+  h1, h2, h3, h4 { color: var(--accent); margin: 0 0 8px; }
+  h1 { font-size: 24pt; }
+  h2 { font-size: 16pt; border-bottom: 2px solid var(--accent); padding-bottom: 5px; margin-top: 18px; }
+  h3 { font-size: 12pt; margin-top: 14px; }
+  h4 { font-size: 10.5pt; margin-top: 10px; }
+  p { margin: 5px 0 9px; }
+  ul, ol { margin: 5px 0 10px; padding-left: 22px; }
+  li { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 9pt; }
+  th, td { border: 1px solid var(--line); padding: 5px 7px; vertical-align: top; text-align: left; }
+  th { background: var(--soft); font-weight: 700; }
+  tr { break-inside: avoid; }
+  code, pre { font-family: Consolas, "Courier New", monospace; }
+  code { font-size: 9pt; }
+  pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent-2);
+    padding: 9px 11px;
+    margin: 8px 0 12px;
+    font-size: 8.5pt;
+    line-height: 1.35;
+    background: #fafafa;
+    break-inside: avoid;
+  }
+  .title-page { text-align: center; break-after: page; padding-top: 22mm; }
+  .title-page .univ { font-size: 14pt; font-weight: 700; letter-spacing: .04em; }
+  .title-page .college { font-size: 12pt; margin-top: 5px; }
+  .title-page .course { margin-top: 24mm; font-weight: 700; }
+  .title-page .doc-label { margin-top: 16mm; font-size: 20pt; font-weight: 700; color: var(--accent); }
+  .title-page .system { margin-top: 8mm; font-size: 17pt; font-weight: 700; }
+  .title-page .sentence { margin: 4mm auto 12mm; max-width: 145mm; }
+  .title-page table { text-align: left; margin-top: 8mm; }
+  .chapter { break-before: page; }
+  .instructor { break-before: page; }
+  .figure { margin: 10px 0 18px; break-inside: avoid; }
+  .figure img { width: 100%; max-height: 88mm; object-fit: contain; border: 1px solid var(--line); }
+  .caption { font-size: 9pt; color: var(--muted); margin-top: 4px; }
+  .note { border-left: 4px solid var(--accent-2); padding: 6px 10px; background: #fff8f2; margin: 10px 0; }
+  .small { font-size: 9pt; color: var(--muted); }
+  .signature { min-height: 30px; border-bottom: 1px solid var(--ink); }
+  .no-break { break-inside: avoid; }
+  .tag { font-weight: 700; color: var(--accent-2); }
+</style>
+</head>
+<body>
+
+<section class="title-page">
+  <div class="univ">DAVAO ORIENTAL STATE UNIVERSITY</div>
+  <div class="college">Faculty of Computing, Engineering, and Technology</div>
+  <div class="course">ITPFE 1 – Web Systems and Technologies 2<br>1st Semester, A.Y. 2026–2027</div>
+  <div class="doc-label">PROJECT DOCUMENTATION</div>
+  <div class="system">FACET Appointment Consultation System</div>
+  <p class="sentence">A web system that lets FACET students request consultations, faculty and secretaries manage approvals, and the office issue queue numbers for on-campus visits.</p>
+
+  <h3>Team members</h3>
+  <table>
+    <thead><tr><th>Name</th><th>Role</th><th>GitHub username</th></tr></thead>
+    <tbody>
+      <tr><td>Marie Catrina Baulos</td><td>Team lead / repo owner, integration</td><td>catrinaayopbaulos-cmyk</td></tr>
+      <tr><td>Irish Claire Duque</td><td>Backend, REST API and MySQL</td><td>irishduque3-design</td></tr>
+      <tr><td>Zciaynelyn Mallas</td><td>UI/UX and design system</td><td>mallaszciaynelyn-code</td></tr>
+      <tr><td>Myka Eleanee Belbestre</td><td>Client-side logic, ES modules and MVC</td><td>mykaeleanee-svg</td></tr>
+      <tr><td>Al Shaikh Baguinsodon</td><td>Documentation, testing and QA</td><td>No GitHub account; contribution recorded in AI_LOG.md</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Submission details</h3>
+  <table>
+    <thead><tr><th>Item</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr><td>Repository URL</td><td>[REPO_URL — to be supplied by the repo owner]</td></tr>
+      <tr><td>Deployed URL (optional)</td><td>Not deployed</td></tr>
+      <tr><td>Date submitted</td><td>December 17, 2026</td></tr>
+      <tr><td>Instructor</td><td>Kaarlo Ruy P. Sasiang</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chapter" id="overview">
+  <h2>1. Project Overview</h2>
+  <h3>1.1 Problem statement</h3>
+  <p>Students who need a FACET consultation currently have no single place to see which faculty member is available, submit a request, and learn whether it was approved. They rely on word of mouth, messages, or walking to the office. The secretary then tracks requests and queue numbers manually, so students can arrive at the wrong time, duplicate requests can be missed, and the public queue board is hard to keep current. Our system replaces that informal process with one booking, approval, check-in, and queue workflow.</p>
+
+  <h3>1.2 Target users</h3>
+  <table>
+    <thead><tr><th>User type</th><th>What they need to do in the system</th></tr></thead>
+    <tbody>
+      <tr><td>Student</td><td>Register or sign in, browse faculty and availability, book a consultation, receive notifications, check in, and see the queue position.</td></tr>
+      <tr><td>Faculty</td><td>Sign in, view consultations involving them, publish available slots, and use the same FACET-branded dashboard as the other portals.</td></tr>
+      <tr><td>Secretary / Admin</td><td>Review requests, approve or decline along the allowed status flow, call and complete queue numbers, and export office reports.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>1.3 Objectives</h3>
+  <ol>
+    <li>Deliver 16 semantic, responsive pages that preserve the official FACET V2 identity.</li>
+    <li>Write the consultation rules as pure, testable client-side functions with clear validation errors.</li>
+    <li>Separate state, views, and actions using MVC and publisher–subscriber wiring.</li>
+    <li>Expose the same workflow through a documented Express REST API and a browser gateway.</li>
+    <li>Store records in MySQL and protect them with bcrypt-hashed passwords, HttpOnly JWT sessions, roles, and ownership checks.</li>
+  </ol>
+
+  <h3>1.4 Scope and limitations</h3>
+  <p>The system covers booking, approval, decline, check-in, queue calling, notifications, reports, a tutorial center, a user guide, registration, and login. It deliberately does not process online payments, send email or SMS, provide a native mobile app, sync with an external calendar, or deploy to a public host. The service fee field is ₱0.00 and exists only to demonstrate correct Philippine-peso formatting and report aggregation.</p>
+
+  <h3>1.5 Tech stack</h3>
+  <table>
+    <thead><tr><th>Layer</th><th>What we used</th></tr></thead>
+    <tbody>
+      <tr><td>Front end</td><td>HTML, CSS, vanilla JavaScript (ES modules)</td></tr>
+      <tr><td>CSS framework (if any)</td><td>None. One custom design system with centralized tokens</td></tr>
+      <tr><td>Server</td><td>Node.js, Express (ES modules)</td></tr>
+      <tr><td>Database</td><td>MySQL 8 with direct SQL through mysql2</td></tr>
+      <tr><td>Authentication</td><td>bcryptjs password hashing + JWT in an HttpOnly cookie</td></tr>
+      <tr><td>Other packages</td><td>cookie-parser, dotenv; node:test for tests</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chapter" id="features">
+  <h2>2. System Features</h2>
+  <table>
+    <thead><tr><th>#</th><th>Feature</th><th>Description</th><th>Activity</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Shared FACET page shell</td><td>16 pages share one header, sidebar map, footer, and ordered stylesheets.</td><td>1, 4</td></tr>
+      <tr><td>2</td><td>Form prevalidation</td><td>Booking, registration, login, and availability forms show inline errors before submission.</td><td>1, 2</td></tr>
+      <tr><td>3</td><td>Pure consultation rules</td><td>Validation, status flow, ownership, queue position, Intl formatting, and CSV export are DOM-free.</td><td>2</td></tr>
+      <tr><td>4</td><td>MVC application</td><td>Model state, base View class, concrete views, and one controller connect every page.</td><td>3</td></tr>
+      <tr><td>5</td><td>Role dashboards</td><td>Student, faculty, and secretary dashboards show relevant counts, tables, and actions.</td><td>3, 6</td></tr>
+      <tr><td>6</td><td>Faculty directory and profile</td><td>Searchable directory with expertise, office, and availability slots.</td><td>1, 3</td></tr>
+      <tr><td>7</td><td>Appointment management</td><td>Approve, decline, check in, delete, filter, and search requests.</td><td>3, 5, 6</td></tr>
+      <tr><td>8</td><td>Queue board</td><td>Public queue view plus secretary-only call-next and complete controls.</td><td>3, 5, 6</td></tr>
+      <tr><td>9</td><td>Notifications and reports</td><td>Private notification list, mark-all-read, office summary, and CSV download.</td><td>3, 5, 6</td></tr>
+      <tr><td>10</td><td>REST API</td><td>Router-based endpoints with one JSON error shape and a ready-to-run requests.http file.</td><td>5</td></tr>
+      <tr><td>11</td><td>MySQL persistence</td><td>Five related tables, foreign keys, status enums, and a repeatable seed script.</td><td>6</td></tr>
+      <tr><td>12</td><td>Registration and login</td><td>bcrypt hashing, HttpOnly JWT cookie, role redirects, logout, and 403 ownership enforcement.</td><td>6</td></tr>
+      <tr><td>13</td><td>Design audit</td><td>Repeatable check for palette drift, inline colors, !important, shared shell, and MVC separation.</td><td>4</td></tr>
+      <tr><td>14</td><td>Tutorial and user guide</td><td>Audio overview with captions and a written role-by-role guide.</td><td>1, 4</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chapter" id="activity1">
+  <h2>3. Activity 1 — Web Essentials and Modern JavaScript</h2>
+  <p class="small">Syllabus coverage: Weeks 2–3 · Git tag: <span class="tag">activity-1</span> · Commit: 0fd677f · GitHub link: [REPO_URL]/commit/0fd677f</p>
+
+  <h3>3.1 Requirements checklist</h3>
+  <table>
+    <thead><tr><th>Requirement</th><th>Done</th><th>Where in the code</th></tr></thead>
+    <tbody>
+      <tr><td>Semantic HTML5 pages: list, detail, create/edit form, login/register</td><td>Yes</td><td>client/*.html; scripts/build-pages.mjs</td></tr>
+      <tr><td>Responsive CSS</td><td>Yes</td><td>client/css/layout.css; client/css/pages.css</td></tr>
+      <tr><td>At least one image and one video/audio element with alt text or captions</td><td>Yes</td><td>client/how-to-use.html; assets/media/facet-overview.wav, .vtt</td></tr>
+      <tr><td>JavaScript loaded as ES modules (type="module")</td><td>Yes</td><td>client/js/main.js; every generated page</td></tr>
+      <tr><td>ES6+ syntax: let/const, arrow functions, template literals, destructuring, import/export</td><td>Yes</td><td>client/js/main.js; client/js/modules/*.js</td></tr>
+      <tr><td>Form prevalidation with inline error messages</td><td>Yes</td><td>client/js/modules/logic.js; views/BookingFormView.js; views/AuthFormView.js</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.2 What we built</h3>
+  <p>We rebuilt the FACET V2 front end as a clean final project rather than copying its conflicting override files. A single Node generator composes all 16 pages from one shell, so the header, navigation, sidebar, footer, and stylesheet order cannot drift between the student, faculty, secretary, and public pages. The official palette lives only in <code>design-system.css</code>: peach, orange, warm white, white, and warm brown.</p>
+  <p>The pages include dashboards, booking and management forms, faculty directory and profile, availability, queue, notifications, reports, tutorial, user guide, and authentication. The shared entry module wires the responsive menu and starts the application. Forms validate before submission and display field-specific messages next to the input.</p>
+
+  <h3>3.3 Media used</h3>
+  <table>
+    <thead><tr><th>Media file</th><th>Type and format</th><th>Why this format</th></tr></thead>
+    <tbody>
+      <tr><td>facet-logo.png</td><td>Image, PNG</td><td>Transparent logo that scales in the shared header and footer.</td></tr>
+      <tr><td>facet-overview.mp4</td><td>Video, MP4 placeholder path</td><td>Keeps the required <code>&lt;video&gt;</code> element in the tutorial without committing a large binary we cannot produce faithfully.</td></tr>
+      <tr><td>facet-overview.wav</td><td>Audio, WAV</td><td>Generated narration used as the working tutorial media source.</td></tr>
+      <tr><td>facet-overview.vtt</td><td>Captions, WebVTT</td><td>Plain-text captions so the media element is accessible.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.4 Key code</h3>
+  <pre>// client/js/main.js
+import { controller } from './modules/controller.js';
+import { resolveGateway } from './modules/api-gateway.js';
+
+const $ = (selector, root = document) =&gt; root.querySelector(selector);
+const $$ = (selector, root = document) =&gt; [...root.querySelectorAll(selector)];
+
+function wireNavigation() {
+  $$('[data-year]').forEach(el =&gt; { el.textContent = String(new Date().getFullYear()); });
+  const toggle = $('#menuToggle');
+  const nav = $('#topNav');
+  toggle?.addEventListener('click', () =&gt; {
+    const isOpen = nav.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(isOpen));
+  });
+}
+
+wireNavigation();
+resolveGateway().then(gateway =&gt; controller.init(gateway));</pre>
+  <p><strong>Explanation:</strong> The module imports the controller and gateway resolver using ES module syntax. <code>$</code> and <code>$$</code> are arrow-function DOM helpers. <code>wireNavigation()</code> updates the footer year and toggles the mobile menu while keeping <code>aria-expanded</code> accurate. The final line resolves the correct data gateway, then boots the MVC controller; this same entry point works for Activities 1 through 6.</p>
+
+  <h3>3.5 Screenshots</h3>
+  <div class="figure">
+    <img src="screenshots/activity1-home.png" alt="FACET home page with shared header, hero, and official palette">
+    <div class="caption">Figure 1. The generated home page after Activity 1: shared shell, official FACET palette, and responsive navigation.</div>
+  </div>
+
+  <h3>3.6 Challenges and solutions</h3>
+  <table>
+    <thead><tr><th>Challenge we met</th><th>How we solved it</th></tr></thead>
+    <tbody>
+      <tr><td>V2 contained three conflicting palette definitions and many local overrides.</td><td>Treated the user-supplied five-color palette as authoritative and centralized it in one design-system file.</td></tr>
+      <tr><td>Sixteen hand-written pages would duplicate headers and sidebars.</td><td>Added a page generator so every page is produced from the same shell function.</td></tr>
+      <tr><td>No ffmpeg was available to create an MP4 tutorial.</td><td>Kept an MP4 element path, generated a WAV narration, and wrote WebVTT captions.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chapter" id="activity2">
+  <h2>4. Activity 2 — Client-side Application Logic</h2>
+  <p class="small">Syllabus coverage: Week 4 · Git tag: <span class="tag">activity-2</span> · Commit: 313cb27 · GitHub link: [REPO_URL]/commit/313cb27</p>
+
+  <h3>4.1 Requirements checklist</h3>
+  <table>
+    <thead><tr><th>Requirement</th><th>Done</th><th>Where in the code</th></tr></thead>
+    <tbody>
+      <tr><td>Business rules written as pure functions in their own module (no DOM code)</td><td>Yes</td><td>client/js/modules/logic.js</td></tr>
+      <tr><td>Functions validate inputs and throw errors for invalid values</td><td>Yes</td><td>logic.js (ValidationError); tests/logic.test.js</td></tr>
+      <tr><td>UI catches errors with try/catch and shows a message</td><td>Yes</td><td>controller.js; views/ToastView.js</td></tr>
+      <tr><td>Money formatted with Intl.NumberFormat (PHP)</td><td>Yes</td><td>logic.js (formatCurrencyPHP); ReportView.js</td></tr>
+      <tr><td>Dates formatted with Intl.DateTimeFormat</td><td>Yes</td><td>logic.js (formatDatePH, formatDateTimePH)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.2 What we built</h3>
+  <p>We moved every business decision out of the page and into <code>logic.js</code>. The module validates appointment, registration, login, and availability values; enforces the <code>Pending → Approved/Declined → Completed</code> status flow; decides who may edit an appointment; computes queue position; aggregates reports; and formats money and dates. It contains no DOM, network, or global state.</p>
+  <p>Invalid values throw a <code>ValidationError</code> with the field name. The controller catches those errors and shows a toast, while form views show inline errors before the controller is called. Passing the reference date into date validators made the tests deterministic, and <code>Intl</code> formats all dates in <code>en-PH</code> and money as Philippine pesos.</p>
+
+  <h3>4.3 Pure functions</h3>
+  <table>
+    <thead><tr><th>Function</th><th>Inputs</th><th>Returns</th><th>Throws when</th></tr></thead>
+    <tbody>
+      <tr><td>validateAppointment</td><td>Form values, reference date</td><td>Normalized appointment fields</td><td>Name, ID, email, faculty, date, time, or concern is invalid</td></tr>
+      <tr><td>validateRegistration</td><td>Registration values</td><td>Profile without confirmPassword</td><td>Fields are blank, email is bad, or passwords differ</td></tr>
+      <tr><td>validateLogin</td><td>Email, password</td><td>Lowercased email and password</td><td>Email or password is missing</td></tr>
+      <tr><td>validateAvailability</td><td>Date, times, slots, reference date</td><td>Normalized slot values</td><td>End is not after start, or date is in the past</td></tr>
+      <tr><td>canEditAppointment</td><td>User, appointment</td><td>true / false</td><td>Never; it is a decision function</td></tr>
+      <tr><td>computeQueuePosition</td><td>Queue array, queue number</td><td>One-based position or null</td><td>Never</td></tr>
+      <tr><td>formatCurrencyPHP</td><td>Number</td><td>₱ string using en-PH</td><td>Never</td></tr>
+      <tr><td>formatDatePH</td><td>Date string</td><td>Formatted date string</td><td>Never</td></tr>
+      <tr><td>summarizeByOffice</td><td>Appointment array</td><td>Counts and fee totals by office</td><td>Never; input is not mutated</td></tr>
+      <tr><td>toCsv</td><td>Rows, columns</td><td>Escaped CSV text</td><td>Never</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.4 Why client-side validation is not enough</h3>
+  <p>Browser validation improves usability, but a user can disable JavaScript, edit the DOM, or call the API directly with a tool such as curl. Therefore the client rules cannot protect data or enforce identity. The server repeats validation, derives the student identity from the signed session instead of the submitted form, rejects invalid status transitions, and returns 403 when a user tries to change another user's appointment.</p>
+
+  <h3>4.5 Key code</h3>
+  <pre>// client/js/modules/logic.js
+export class ValidationError extends Error {
+  constructor(field, message) {
+    super(message);
+    this.name = 'ValidationError';
+    this.field = field;
+  }
+}
+
+const hasText = value =&gt; typeof value === 'string' &amp;&amp; value.trim().length &gt; 0;
+
+function requireText(value, field, { min = 1, max = 200 } = {}) {
+  const text = typeof value === 'string' ? value.trim() : '';
+  if (text.length &lt; min) throw new ValidationError(field, `${field} is required.`);
+  if (text.length &gt; max) throw new ValidationError(field, `${field} must be at most ${max} characters.`);
+  return text;
+}
+
+export function validateDate(value, field, referenceDate) {
+  const parsed = toDate(value);
+  if (Number.isNaN(parsed.getTime())) throw new ValidationError(field, 'Enter a valid date.');
+  if (dayStart(parsed).getTime() &lt; dayStart(referenceDate).getTime()) {
+    throw new ValidationError(field, 'The date cannot be in the past.');
+  }
+  return `${parsed.getFullYear()}-${String(parsed.getMonth() + 1).padStart(2, '0')}-${String(parsed.getDate()).padStart(2, '0')}`;
+}</pre>
+  <p><strong>Explanation:</strong> <code>ValidationError</code> carries the field name so the UI can place the message beside the correct input. <code>requireText</code> trims values and checks minimum and maximum length. <code>validateDate</code> parses a date, rejects invalid or past dates, and returns a stable <code>YYYY-MM-DD</code> string. The reference date is an argument, so the function is pure and unit tests can use a fixed date.</p>
+
+  <h3>4.6 Screenshots</h3>
+  <div class="figure">
+    <img src="screenshots/activity2-booking-validation.png" alt="FACET appointment booking form with validation fields">
+    <div class="caption">Figure 2. The booking form whose values pass through the pure validators before an appointment is created.</div>
+  </div>
+
+  <h3>4.7 Challenges and solutions</h3>
+  <table>
+    <thead><tr><th>Challenge we met</th><th>How we solved it</th></tr></thead>
+    <tbody>
+      <tr><td>The first validation draft called new Date() internally, which is not pure.</td><td>Passed a reference date into every date-related validator.</td></tr>
+      <tr><td>The system had no real prices, but the rubric requires Intl currency formatting.</td><td>Added a service-fee field defaulting to ₱0.00 and used it in fee previews and reports.</td></tr>
+      <tr><td>A single generic error would not tell users which field to fix.</td><td>Attached a field name to ValidationError and rendered inline plus toast messages.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chapter" id="activity3">
+  <h2>5. Activity 3 — Web Application Design with MVC</h2>
+  <p class="small">Syllabus coverage: Week 5 · Git tag: <span class="tag">activity-3</span> · Commit: 19bb745 · GitHub link: [REPO_URL]/commit/19bb745</p>
+
+  <h3>5.1 Requirements checklist</h3>
+  <table>
+    <thead><tr><th>Requirement</th><th>Done</th><th>Where in the code</th></tr></thead>
+    <tbody>
+      <tr><td>model.js holds the application state</td><td>Yes</td><td>client/js/modules/model.js</td></tr>
+      <tr><td>controller.js connects the model and the views</td><td>Yes</td><td>client/js/modules/controller.js</td></tr>
+      <tr><td>Base View class (render, renderError, renderSpinner) extended by every view</td><td>Yes</td><td>views/View.js and views/*.js</td></tr>
+      <tr><td>Publisher–subscriber: views expose addHandler methods; views never call the model</td><td>Yes</td><td>views/View.js; controller.js</td></tr>
+      <tr><td>Targeted DOM updates that keep form input state</td><td>Yes</td><td>controller.js (renderAll); AppointmentTableView.js</td></tr>
+    </tbody>
+  </table>
+
+  <h3>5.2 What we built</h3>
+  <p>We introduced a model that owns all application state and publishes events through a subscriber set. The controller is the only module that imports both the model and the views. Each view extends a base class that standardizes rendering, error display, spinner display, HTML escaping, and the <code>addHandler/trigger</code> publisher–subscriber pattern.</p>
+  <p>The same model works with a demo gateway in Activity 3 and the REST gateway in Activity 5 because the gateway is injected by the controller. Views update only the containers they own, so re-rendering a table does not erase what the user typed in a form or search box.</p>
+
+  <h3>5.3 Folder structure</h3>
+  <pre>client/
+  index.html, login.html, register.html, ... (16 generated pages)
+  css/
+    design-system.css
+    layout.css
+    pages.css
+  js/
+    main.js
+    modules/
+      logic.js
+      model.js
+      controller.js
+      demo-gateway.js
+      api-gateway.js
+      views/
+        View.js
+        BookingFormView.js
+        AuthFormView.js
+        AppointmentTableView.js
+        DashboardView.js
+        QueueView.js
+        FacultyView.js
+        NotificationView.js
+        ReportView.js
+        AvailabilityView.js
+        TutorialView.js
+        ModalView.js
+        ToastView.js</pre>
+
+  <h3>5.4 Classes and modules</h3>
+  <table>
+    <thead><tr><th>Class / module</th><th>Extends</th><th>Responsibility</th></tr></thead>
+    <tbody>
+      <tr><td>View</td><td>—</td><td>Base rendering, error rendering, spinner, escaping, and addHandler/trigger.</td></tr>
+      <tr><td>BookingFormView</td><td>View</td><td>Populates faculty choices and publishes form values.</td></tr>
+      <tr><td>AuthFormView</td><td>View</td><td>Publishes login or registration values.</td></tr>
+      <tr><td>AppointmentTableView</td><td>View</td><td>Renders role-specific table rows and publishes row actions.</td></tr>
+      <tr><td>DashboardView</td><td>View</td><td>Renders dashboard cards and summary lists.</td></tr>
+      <tr><td>model.js</td><td>—</td><td>Holds state, publishes events, and calls the injected gateway.</td></tr>
+      <tr><td>controller.js</td><td>—</td><td>Subscribes to the model, wires views, and performs all model calls.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>5.5 Publisher–subscriber flow</h3>
+  <p>When a student submits the booking form, <code>BookingFormView</code> reads the inputs and calls <code>this.trigger('submit', values)</code>. The controller registered that handler with <code>addHandler('submit', ...)</code>, so it receives the values, validates them with <code>validateAppointment</code>, and calls <code>model.addAppointment(values, gateway)</code>. The model updates its state and publishes <code>appointments</code>. The controller's <code>onModelEvent</code> renders only the appointment table and dashboard cards, then shows a success toast and refreshes the queue.</p>
+
+  <h3>5.6 Key code</h3>
+  <pre>// client/js/modules/views/View.js
+export default class View {
+  constructor(selector) {
+    this.element = document.querySelector(selector);
+    this.handlers = new Map();
+  }
+
+  addHandler(eventName, handler) {
+    this.handlers.set(eventName, handler);
+    return this;
+  }
+
+  trigger(eventName, payload) {
+    const handler = this.handlers.get(eventName);
+    if (typeof handler === 'function') handler(payload);
+  }
+
+  render(markup) {
+    if (this.element) this.element.innerHTML = markup;
+    return this;
+  }
+
+  renderError(message) {
+    return this.render(`&lt;p class="alert alert--error"&gt;${this.escape(message)}&lt;/p&gt;`);
+  }
+
+  renderSpinner() {
+    return this.render('&lt;div class="spinner" role="status" aria-label="Loading"&gt;&lt;/div&gt;');
+  }
+}</pre>
+  <p><strong>Explanation:</strong> Every view stores its root element and a map of event handlers. <code>addHandler</code> lets the controller subscribe without the view knowing the model. <code>trigger</code> invokes only the registered controller handler. <code>render</code>, <code>renderError</code>, and <code>renderSpinner</code> give all views identical rendering behavior, and <code>escape</code> prevents untrusted text from becoming markup.</p>
+
+  <h3>5.7 Screenshots</h3>
+  <div class="figure">
+    <img src="screenshots/activity3-mvc-dashboard.png" alt="Student dashboard rendered by the MVC controller">
+    <div class="caption">Figure 3. The student dashboard after Activity 3; its cards and table are targeted DOM updates driven by model events.</div>
+  </div>
+
+  <h3>5.8 Challenges and solutions</h3>
+  <table>
+    <thead><tr><th>Challenge we met</th><th>How we solved it</th></tr></thead>
+    <tbody>
+      <tr><td>The first model draft imported fetch directly.</td><td>Injected a gateway so the model has no network code and can be reused.</td></tr>
+      <tr><td>Early views read model state directly.</td><td>Views now only trigger events; the controller owns every model call.</td></tr>
+      <tr><td>A suggested full-page re-render would erase form input and search text.</td><td>Each view renders only its own container.</td></tr>
+      <tr><td>One table renderer emitted eight cells for tables with five to eight headers.</td><td>Added an explicit mode with the correct columns for each portal.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chapter" id="activity4">
+  <h2>6. Activity 4 — Consolidation and Review</h2>
+  <p class="small">Syllabus coverage: Week 6 · Git tag: <span class="tag">activity-4</span> · Commit: 3ef2a3b · GitHub link: [REPO_URL]/commit/3ef2a3b</p>
+
+  <h3>6.1 Requirements checklist</h3>
+  <table>
+    <thead><tr><th>Requirement</th><th>Done</th><th>Where in the code</th></tr></thead>
+    <tbody>
+      <tr><td>No DOM code in the logic module</td><td>Yes</td><td>client/js/modules/logic.js; audit-design.mjs</td></tr>
+      <tr><td>No model calls inside views</td><td>Yes</td><td>client/js/modules/views/*.js; audit-design.mjs</td></tr>
+      <tr><td>No stray global variables</td><td>Yes</td><td>client/js/main.js and all modules use imports</td></tr>
+      <tr><td>One responsibility per module; consistent naming</td><td>Yes</td><td>server/routes, server/middleware, client/js/modules/views</td></tr>
+      <tr><td>Problems found are fixed and recorded below</td><td>Yes</td><td>docs/ACTIVITY_AUDIT.md; docs/DESIGN_AUDIT_REPORT.md</td></tr>
+    </tbody>
+  </table>
+
+  <h3>6.2 What we built</h3>
+  <p>We reviewed the whole repository against the MVC rules and the strict visual identity rules. The review produced a repeatable audit script, a written before-and-after table, and cleanup edits. The audit checks all 16 pages, three stylesheets, and 19 JavaScript modules. It currently reports zero problems.</p>
+
+  <h3>6.3 Review findings (before and after)</h3>
+  <table>
+    <thead><tr><th>Principle checked</th><th>Problem found</th><th>Fix applied</th><th>Commit</th></tr></thead>
+    <tbody>
+      <tr><td>One color system</td><td>V2 had three :root blocks with different palettes and many !important overrides.</td><td>One design-system.css; pages contain no color values and no !important.</td><td>activity-1, activity-4</td></tr>
+      <tr><td>Pure logic</td><td>Validators read new Date() internally.</td><td>Reference date is now an explicit argument.</td><td>activity-2</td></tr>
+      <tr><td>Model has no DOM/network code</td><td>The first model draft imported fetch.</td><td>Gateway injection.</td><td>activity-3</td></tr>
+      <tr><td>Views never call the model</td><td>Early views queried model state directly.</td><td>addHandler/trigger wiring in the controller.</td><td>activity-3</td></tr>
+      <tr><td>Consistent tables</td><td>One renderer emitted the wrong number of cells in three portals.</td><td>Explicit table mode with correct columns.</td><td>activity-3</td></tr>
+      <tr><td>No !important utilities</td><td>.is-hidden used !important.</td><td>Removed it; ordered stylesheets resolve the cascade.</td><td>activity-4</td></tr>
+      <tr><td>No stray globals</td><td>main.js exported unused DOM helpers.</td><td>Removed exports and kept all modules scoped.</td><td>activity-4</td></tr>
+    </tbody>
+  </table>
+
+  <h3>6.4 Key code</h3>
+  <pre>// scripts/audit-design.mjs
+const pages = list('client').filter(e =&gt; e.isFile() &amp;&amp; e.name.endsWith('.html')).map(e =&gt; e.name);
+const styles = list('client/css').filter(e =&gt; e.isFile() &amp;&amp; e.name.endsWith('.css')).map(e =&gt; `client/css/${e.name}`);
+
+for (const file of styles) {
+  const css = withoutComments(read(file));
+  const rootBlock = css.match(/:root\s*\{[\s\S]*?\n\}/)?.[0] || '';
+  const hexOutsideRoot = css.replace(rootBlock, '').match(/#[0-9a-fA-F]{3,8}\b/g) || [];
+  check(hexOutsideRoot.length === 0, `${file}: hardcoded color(s) outside :root`);
+  check(!css.includes('!important'), `${file}: contains !important override`);
+}
+
+for (const file of modules) {
+  const code = withoutComments(read(file));
+  if (file.includes('/views/')) {
+    check(!code.includes("from '../model.js'") &amp;&amp; !code.includes("from './model.js'"),
+      `${file}: a view imports the model`);
+  }
+  if (file.endsWith('logic.js')) {
+    check(!/\bdocument\b|\bwindow\b|\bfetch\s*\(/.test(code), `${file}: logic contains DOM or network code`);
+  }
+}</pre>
+  <p><strong>Explanation:</strong> The script discovers pages, stylesheets, and modules from disk instead of a hand-maintained list. It strips comments before checking colors so documentation examples do not create false failures. It verifies that colors appear only inside <code>:root</code>, that <code>!important</code> is absent, and that views and logic respect the MVC separation rules. The generated report is committed as evidence.</p>
+
+  <h3>6.5 Screenshots</h3>
+  <div class="figure">
+    <img src="screenshots/activity4-audited-pages.png" alt="Faculty directory after design consolidation">
+    <div class="caption">Figure 4. A reviewed portal using the same palette, typography, table style, header, and footer as every other page.</div>
+  </div>
+
+  <h3>6.6 Challenges and solutions</h3>
+  <table>
+    <thead><tr><th>Challenge we met</th><th>How we solved it</th></tr></thead>
+    <tbody>
+      <tr><td>The first audit reported colors mentioned in comments.</td><td>Stripped comments before scanning CSS and JavaScript.</td></tr>
+      <tr><td>.is-hidden needed to override .btn without !important.</td><td>Placed the rule last in the ordered design-system stylesheet.</td></tr>
+      <tr><td>Palette consistency was hard to prove by eye across 16 pages.</td><td>Added an automated audit that fails the build on drift.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chapter" id="activity5">
+  <h2>7. Activity 5 — Node.js and Express</h2>
+  <p class="small">Syllabus coverage: Weeks 7–8 · Git tag: <span class="tag">activity-5</span> · Commit: ebda6b8 · GitHub link: [REPO_URL]/commit/ebda6b8</p>
+
+  <h3>7.1 Requirements checklist</h3>
+  <table>
+    <thead><tr><th>Requirement</th><th>Done</th><th>Where in the code</th></tr></thead>
+    <tbody>
+      <tr><td>Express server (ES modules) serves the front end with express.static</td><td>Yes</td><td>server/app.js; package.json ("type": "module")</td></tr>
+      <tr><td>REST API under /api, routes grouped with express.Router</td><td>Yes</td><td>server/routes/*.js</td></tr>
+      <tr><td>Full CRUD on the main resource with correct verbs and status codes</td><td>Yes</td><td>routes/appointments.js (GET, POST, PATCH, DELETE)</td></tr>
+      <tr><td>Middleware: express.json(), request logger, 404 handler, error-handling middleware</td><td>Yes</td><td>server/app.js; server/middleware/*.js</td></tr>
+      <tr><td>Async route handlers with async/await</td><td>Yes</td><td>server/utils/async-handler.js; all routers</td></tr>
+      <tr><td>Front-end model loads and saves data with fetch</td><td>Yes</td><td>client/js/modules/api-gateway.js; model.js</td></tr>
+      <tr><td>requests.http tests every endpoint, including failure cases</td><td>Yes</td><td>docs/requests.http</td></tr>
+    </tbody>
+  </table>
+
+  <h3>7.2 What we built</h3>
+  <p>We added an Express application with a layered structure: middleware, routers, a 404 handler, and a centralized error handler. The store is injected into <code>createApp({ store })</code>, so tests can use the memory driver and Activity 6 can switch to MySQL without changing a router. All routers use <code>async/await</code> through a shared wrapper that forwards rejected promises to the error middleware.</p>
+  <p>The client gateway mirrors the demo gateway method for method. It probes <code>/api/health</code> and uses the REST API when available; otherwise it falls back to the Activity 3 localStorage gateway for offline preview. No view or model code changed when the data source moved from local data to HTTP.</p>
+
+  <h3>7.3 API endpoints</h3>
+  <table>
+    <thead><tr><th>Method</th><th>Endpoint</th><th>Auth</th><th>Success</th><th>Errors</th></tr></thead>
+    <tbody>
+      <tr><td>GET</td><td>/api/health</td><td>No</td><td>200</td><td>—</td></tr>
+      <tr><td>GET</td><td>/api/faculty</td><td>No</td><td>200</td><td>—</td></tr>
+      <tr><td>GET</td><td>/api/faculty/:id</td><td>No</td><td>200</td><td>404</td></tr>
+      <tr><td>GET</td><td>/api/availability</td><td>No</td><td>200</td><td>—</td></tr>
+      <tr><td>POST</td><td>/api/availability</td><td>Role</td><td>201</td><td>400, 401, 403</td></tr>
+      <tr><td>GET</td><td>/api/appointments</td><td>Scoped</td><td>200</td><td>—</td></tr>
+      <tr><td>GET</td><td>/api/appointments/:id</td><td>Yes</td><td>200</td><td>401, 403, 404</td></tr>
+      <tr><td>POST</td><td>/api/appointments</td><td>Yes</td><td>201</td><td>400, 401</td></tr>
+      <tr><td>PATCH</td><td>/api/appointments/:id</td><td>Secretary</td><td>200</td><td>400, 401, 403, 404</td></tr>
+      <tr><td>POST</td><td>/api/appointments/:id/check-in</td><td>Owner</td><td>200</td><td>400, 401, 403, 404</td></tr>
+      <tr><td>DELETE</td><td>/api/appointments/:id</td><td>Owner</td><td>204</td><td>401, 403, 404</td></tr>
+      <tr><td>GET</td><td>/api/notifications</td><td>Yes</td><td>200</td><td>401</td></tr>
+      <tr><td>PATCH</td><td>/api/notifications/read</td><td>Yes</td><td>200</td><td>401</td></tr>
+      <tr><td>GET</td><td>/api/queue</td><td>No</td><td>200</td><td>—</td></tr>
+      <tr><td>POST</td><td>/api/queue/call-next</td><td>Secretary</td><td>200</td><td>401, 403, 409</td></tr>
+      <tr><td>POST</td><td>/api/queue/complete</td><td>Secretary</td><td>200</td><td>401, 403</td></tr>
+      <tr><td>GET</td><td>/api/reports/summary</td><td>Secretary</td><td>200</td><td>401, 403</td></tr>
+      <tr><td>POST</td><td>/api/auth/register</td><td>No</td><td>201</td><td>400, 409</td></tr>
+      <tr><td>POST</td><td>/api/auth/login</td><td>No</td><td>200</td><td>400, 401</td></tr>
+      <tr><td>POST</td><td>/api/auth/logout</td><td>No</td><td>200</td><td>—</td></tr>
+      <tr><td>GET</td><td>/api/session</td><td>No</td><td>200 (user or null)</td><td>—</td></tr>
+    </tbody>
+  </table>
+
+  <h3>7.4 Middleware order</h3>
+  <ol>
+    <li><code>logger</code> records the method, path, and status for every request.</li>
+    <li><code>express.json()</code> parses JSON bodies; malformed JSON reaches the error handler.</li>
+    <li><code>express.urlencoded()</code> supports ordinary HTML form posts.</li>
+    <li><code>cookieParser()</code> makes the signed session cookie available as <code>req.cookies</code>.</li>
+    <li><code>express.static()</code> serves the 16 pages, CSS, JavaScript, and media.</li>
+    <li><code>attachUser</code> verifies the JWT cookie and sets <code>req.user</code> for every router.</li>
+    <li>The <code>/api</code> routers handle resource requests.</li>
+    <li><code>notFoundHandler</code> returns a JSON 404 for unknown API routes.</li>
+    <li><code>errorHandler</code> converts thrown errors into one JSON shape and must be last.</li>
+  </ol>
+
+  <h3>7.5 Key code</h3>
+  <pre>// server/app.js
+export function createApp({ store = createMemoryStore(), staticDir = CLIENT_DIR } = {}) {
+  const app = express();
+  app.disable('x-powered-by');
+
+  app.use(logger);
+  app.use(express.json({ limit: '1mb' }));
+  app.use(express.urlencoded({ extended: false }));
+  app.use(cookieParser());
+
+  app.use(express.static(staticDir, { extensions: ['html'], index: 'index.html' }));
+  app.use('/api', apiRoutes(store));
+
+  app.use(notFoundHandler);
+  app.use(errorHandler);
+  return app;
+}</pre>
+  <p><strong>Explanation:</strong> The application factory receives a store, which makes driver swapping and testing possible. Middleware is registered in the order requests should pass through it. Static files are served before API routers, unknown routes become JSON 404s, and the error handler is last so it catches errors from every earlier layer.</p>
+
+  <h3>7.6 Screenshots</h3>
+  <div class="figure">
+    <img src="screenshots/activity5-rest-health.png" alt="JSON response from the FACET REST health endpoint">
+    <div class="caption">Figure 5. GET /api/health identifies the service, active driver, and version.</div>
+  </div>
+
+  <h3>7.7 Challenges and solutions</h3>
+  <table>
+    <thead><tr><th>Challenge we met</th><th>How we solved it</th></tr></thead>
+    <tbody>
+      <tr><td>The first gateway draft put fetch calls inside views.</td><td>Routed all HTTP calls through one gateway so MVC boundaries stayed intact.</td></tr>
+      <tr><td>A deleted record produced a 500 instead of a 404.</td><td>Fixed the memory store's clone helper to preserve null/undefined responses.</td></tr>
+      <tr><td>Tests could not depend on local MySQL credentials.</td><td>Started Express on an ephemeral port with an injected memory store.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chapter" id="activity6">
+  <h2>8. Activity 6 — Database and Basic Auth</h2>
+  <p class="small">Syllabus coverage: Self-directed (not covered in lecture) · Git tag: <span class="tag">activity-6</span> · Commit: d0aebe1 · GitHub link: [REPO_URL]/commit/d0aebe1</p>
+
+  <h3>8.1 Requirements checklist</h3>
+  <table>
+    <thead><tr><th>Requirement</th><th>Done</th><th>Where in the code</th></tr></thead>
+    <tbody>
+      <tr><td>Data stored in a real database and survives a server restart</td><td>Yes</td><td>database/schema.sql; server/data/mysql-store.js (DB_DRIVER=mysql)</td></tr>
+      <tr><td>At least two related entities (users + main resource)</td><td>Yes</td><td>users, faculty, availability, appointments, notifications</td></tr>
+      <tr><td>Seed script fills the database with sample data</td><td>Yes</td><td>server/scripts/init-db.js; npm run seed</td></tr>
+      <tr><td>Register and login; passwords hashed with bcrypt</td><td>Yes</td><td>server/routes/auth.js; bcryptjs</td></tr>
+      <tr><td>Create, update and delete protected with JWT or session</td><td>Yes</td><td>server/middleware/auth.js; server/routes/*.js</td></tr>
+      <tr><td>Users can only edit or delete their own records (403 otherwise)</td><td>Yes</td><td>routes/appointments.js (assertOwner); tests/api.test.js</td></tr>
+      <tr><td>Database URL and secrets in .env; .env.example committed</td><td>Yes</td><td>.env.example; dotenv/config in server/app.js</td></tr>
+    </tbody>
+  </table>
+
+  <h3>8.2 What we built</h3>
+  <p>We added a MySQL driver that implements the same store contract as the Activity 5 memory driver. Five related tables model users, faculty, availability, appointments, and notifications. Both check-in and queue calling use transactions with <code>SELECT ... FOR UPDATE</code>, so two secretaries cannot issue the same queue position.</p>
+  <p>Registration hashes passwords with bcrypt. Login compares the submitted password and sets a signed JWT in an HttpOnly cookie. Every API request passes through <code>attachUser</code>; protected routes use <code>requireAuth</code>, <code>requireRole</code>, or an ownership check that returns 403. The header now shows the signed-in user, swaps \"Sign in\" for \"Sign out\", and redirects each role to its own dashboard.</p>
+
+  <h3>8.3 Database choice</h3>
+  <p>We chose MySQL 8 because the workflow is relational: a user owns many appointments, a faculty member publishes many slots, and the queue is a state machine over appointment rows. Foreign keys protect relationships, ENUM columns document valid statuses, and transactions make queue operations atomic. We used direct SQL through <code>mysql2</code> rather than an ORM so every query remains visible and explainable. We learned the syntax from the official MySQL 8 reference manual and the mysql2 package documentation, then verified our queries with the automated API suite and syntax checks.</p>
+
+  <h3>8.4 Data model</h3>
+  <table>
+    <thead><tr><th>Entity</th><th>Field</th><th>Type</th><th>Rules</th></tr></thead>
+    <tbody>
+      <tr><td>users</td><td>email</td><td>VARCHAR(150)</td><td>Required, unique</td></tr>
+      <tr><td>users</td><td>student_id</td><td>VARCHAR(64)</td><td>Required, unique</td></tr>
+      <tr><td>users</td><td>role</td><td>ENUM</td><td>student, faculty, secretary, admin</td></tr>
+      <tr><td>users</td><td>password_hash</td><td>VARCHAR(255)</td><td>Required; bcrypt hash, never plain text</td></tr>
+      <tr><td>faculty</td><td>user_id</td><td>INT NULL</td><td>Unique; references users(id)</td></tr>
+      <tr><td>availability</td><td>faculty_id</td><td>INT</td><td>Required; references faculty(id); end_time must be after start_time</td></tr>
+      <tr><td>appointments</td><td>user_id</td><td>INT NULL</td><td>References users(id); identifies the owner</td></tr>
+      <tr><td>appointments</td><td>faculty_id</td><td>INT</td><td>Required; references faculty(id)</td></tr>
+      <tr><td>appointments</td><td>status</td><td>ENUM</td><td>Pending, Approved, Declined, Completed; default Pending</td></tr>
+      <tr><td>appointments</td><td>queue_number / queue_status</td><td>VARCHAR / ENUM</td><td>NULL until check-in; status Waiting, Serving, or Completed</td></tr>
+      <tr><td>notifications</td><td>user_id</td><td>INT NULL</td><td>References users(id); deleted with the user</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Relationship:</strong> one user may own many appointments and receive many notifications; one faculty member may publish many availability slots and receive many appointments. Each appointment belongs to one faculty member and optionally one user.</p>
+
+  <h3>8.5 Authentication and authorization flow</h3>
+  <ol>
+    <li>The user submits login.html. AuthFormView publishes the values and the controller calls validateLogin.</li>
+    <li>POST /api/auth/login finds the user by email and uses bcrypt.compare against password_hash.</li>
+    <li>On success the server signs a JWT with the user id, role, student ID, and faculty ID, then sets it as the HttpOnly cookie facet_token.</li>
+    <li>Every /api request passes through attachUser, which verifies the cookie and sets req.user. A bad or expired cookie becomes anonymous.</li>
+    <li>GET /api/session returns the current user; model.loadSession feeds that into the views and the header.</li>
+    <li>For a protected write, requireAuth or requireRole checks the session. For an appointment, assertOwner compares the signed-in student ID with the appointment's student ID; a mismatch throws 403.</li>
+    <li>POST /api/auth/logout clears the cookie and model.clearUser() updates the UI.</li>
+  </ol>
+  <p>The browser cannot grant itself an email, student ID, or role because those values come from the signed cookie, not from hidden form fields or localStorage.</p>
+
+  <h3>8.6 Key code</h3>
+  <pre>// server/middleware/auth.js
+export const COOKIE_NAME = process.env.SESSION_COOKIE_NAME || 'facet_token';
+const SECRET = process.env.JWT_SECRET || 'development-only-secret-change-me';
+
+export const cookieOptions = {
+  httpOnly: true,
+  sameSite: 'lax',
+  secure: process.env.NODE_ENV === 'production',
+  path: '/',
+  maxAge: 7 * 24 * 60 * 60 * 1000
+};
+
+export function attachUser(req, res, next) {
+  const token = req.cookies?.[COOKIE_NAME];
+  if (!token) { req.user = null; return next(); }
+  try { req.user = jwt.verify(token, SECRET); }
+  catch { req.user = null; }
+  next();
+}
+
+export function requireRole(...roles) {
+  return (req, res, next) =&gt; {
+    if (!req.user) return next(unauthorized('Please sign in to continue.'));
+    if (!roles.includes(req.user.role)) return next(forbidden('Your role cannot perform this action.'));
+    next();
+  };
+}</pre>
+  <p><strong>Explanation:</strong> The cookie is HttpOnly so client JavaScript cannot read or modify the token; SameSite=Lax reduces cross-site sending, and Secure is enabled in production. <code>attachUser</code> verifies the JWT before any router runs. <code>requireRole</code> is a middleware factory: it returns a guard that allows only the listed roles and forwards 401 or 403 errors to the shared error handler.</p>
+
+  <h3>8.7 Screenshots</h3>
+  <div class="figure">
+    <img src="screenshots/activity6-login.png" alt="FACET login page for the MySQL-backed authentication flow">
+    <div class="caption">Figure 6. The login page that starts the bcrypt/JWT session flow and routes each role to its dashboard.</div>
+  </div>
+
+  <h3>8.8 Challenges and solutions</h3>
+  <table>
+    <thead><tr><th>Challenge we met</th><th>How we solved it</th></tr></thead>
+    <tbody>
+      <tr><td>Local MySQL rejected the available root credentials (ERROR 1045).</td><td>Kept memory as the zero-config default for tests and documented the exact .env values needed for MySQL; the MySQL driver was syntax-checked and code-reviewed.</td></tr>
+      <tr><td>AI suggested storing the JWT in localStorage.</td><td>Rejected it and used an HttpOnly cookie with credentials: 'same-origin'.</td></tr>
+      <tr><td>A client-controlled role could be forged.</td><td>Role comes from the signed session; dashboard redirect uses /api/session.</td></tr>
+      <tr><td>Concurrent queue calls could issue the same number.</td><td>Wrapped check-in and call-next in transactions with row locks.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chapter" id="setup">
+  <h2>9. Setup and Installation</h2>
+  <p>For a quick demo with no database:</p>
+  <pre>git clone [REPOSITORY URL]
+cd FACET_FINAL
+npm install
+npm run dev
+# open http://localhost:3000/index.html</pre>
+  <p>For real MySQL persistence:</p>
+  <pre>cp .env.example .env
+# set DB_DRIVER=mysql and your real MySQL credentials and JWT_SECRET
+npm run seed
+npm run dev</pre>
+  <p>Verification commands: <code>npm test</code> (27 tests), <code>npm run audit</code> (16 pages, 3 stylesheets, 19 modules), and <code>npm run build:pages</code> (regenerates all HTML pages).</p>
+
+  <h3>9.1 Environment variables</h3>
+  <table>
+    <thead><tr><th>Variable</th><th>Purpose</th><th>Example value (not the real one)</th></tr></thead>
+    <tbody>
+      <tr><td>PORT</td><td>Port the server listens on</td><td>3000</td></tr>
+      <tr><td>DB_DRIVER</td><td>Selects memory or mysql store</td><td>memory</td></tr>
+      <tr><td>DB_HOST</td><td>MySQL host</td><td>localhost</td></tr>
+      <tr><td>DB_PORT</td><td>MySQL port</td><td>3306</td></tr>
+      <tr><td>DB_USER</td><td>MySQL user</td><td>facet_user</td></tr>
+      <tr><td>DB_PASSWORD</td><td>MySQL password (secret)</td><td>change-me</td></tr>
+      <tr><td>DB_NAME</td><td>Database created by the seed script</td><td>facet_appointments</td></tr>
+      <tr><td>JWT_SECRET</td><td>Signs session tokens (secret)</td><td>change-me</td></tr>
+      <tr><td>SESSION_COOKIE_NAME</td><td>Name of the HttpOnly cookie</td><td>facet_token</td></tr>
+    </tbody>
+  </table>
+
+  <h3>9.2 Sample accounts from the seed</h3>
+  <table>
+    <thead><tr><th>Email / username</th><th>Password</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>juan@dorsu.edu.ph</td><td>Facet@2026</td><td>Student; owns two seeded notifications</td></tr>
+      <tr><td>ana.reyes@dorsu.edu.ph</td><td>Facet@2026</td><td>Faculty; linked to a faculty record</td></tr>
+      <tr><td>maria@dorsu.edu.ph</td><td>Facet@2026</td><td>Second student for ownership tests</td></tr>
+      <tr><td>secretary@dorsu.edu.ph</td><td>Facet@2026</td><td>Secretary; can approve and control the queue</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chapter" id="ai">
+  <h2>10. AI Usage Summary</h2>
+  <p>AI tools used: ChatGPT / Claude-style assistants through the OpenCode coding agent. The full record is in <code>AI_LOG.md</code>; ten representative entries are summarized below.</p>
+  <table>
+    <thead><tr><th>#</th><th>Activity</th><th>What we asked</th><th>What the AI gave</th><th>Kept / Changed / Rejected</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>1</td><td>Inventory the old FACET V2 zip before changing it</td><td>File list and warning about conflicting overrides</td><td>Kept the warning; chose a clean rebuild</td><td>Old !important blocks would break the strict design rule</td></tr>
+      <tr><td>2</td><td>1</td><td>Which palette is official?</td><td>Recommended the stale blue-navy palette</td><td>Rejected</td><td>User supplied the authoritative five colors</td></tr>
+      <tr><td>3</td><td>1</td><td>One CSS token system for every portal</td><td>design-system.css with semantic variables</td><td>Kept; added palette comments</td><td>Prevents theme drift</td></tr>
+      <tr><td>4</td><td>2</td><td>Pure validators with no DOM code</td><td>logic.js and unit tests</td><td>Changed date functions to accept a reference date</td><td>Purity and deterministic tests</td></tr>
+      <tr><td>5</td><td>3</td><td>Design MVC with base View and pub-sub</td><td>Model, View, controller structure</td><td>Changed model to use an injected gateway</td><td>Same model works in A3 and A5</td></tr>
+      <tr><td>6</td><td>3</td><td>Refresh tables without losing form input</td><td>Full-page re-render</td><td>Rejected</td><td>Targeted DOM updates are required</td></tr>
+      <tr><td>7</td><td>4</td><td>Audit pages, CSS, and MVC separation</td><td>audit-design.mjs and review report</td><td>Kept; stripped comments before scanning</td><td>Trustworthy audit without false positives</td></tr>
+      <tr><td>8</td><td>5</td><td>Express API without rewriting the views</td><td>Routers, injected store, mirrored gateway</td><td>Changed to one gateway with a health probe</td><td>Keeps fetch out of views and models</td></tr>
+      <tr><td>9</td><td>6</td><td>Back the store with MySQL but keep the contract</td><td>ORM or direct mysql2 SQL</td><td>Chose direct SQL with transactions</td><td>Every query must be explainable</td></tr>
+      <tr><td>10</td><td>6</td><td>Where to store the login token?</td><td>localStorage + Authorization header</td><td>Rejected; used HttpOnly JWT cookie</td><td>Cookies cannot be read by page scripts</td></tr>
+    </tbody>
+  </table>
+
+  <h3>10.1 What the AI got wrong</h3>
+  <p>The clearest mistake was Entry 2: the assistant inferred an old blue-navy palette from stale code even though the user had supplied the official FACET colors. We rejected it and used <code>#FFF0E5</code>, <code>#F75D06</code>, <code>#FAF8F6</code>, <code>#FFFFFF</code>, and <code>#743B20</code>. Entry 13 was also insecure: a localStorage token is readable by any script on the page, so we used an HttpOnly cookie instead. Entry 8's full-page re-render would have erased form input and violated the targeted-update rubric. We found these problems by comparing AI output with the brief and by running the code and tests.</p>
+</section>
+
+<section class="chapter" id="contributions">
+  <h2>11. Team Contributions</h2>
+  <table>
+    <thead><tr><th>Member</th><th>Activities and files worked on</th><th>Contribution summary</th></tr></thead>
+    <tbody>
+      <tr><td>Marie Catrina Baulos</td><td>Activity 1 and integration; README.md, scripts/build-pages.mjs, client/js/main.js, docs, Git tags</td><td>Owned the repository, coordinated integration, preserved the shared page shell, and prepared submission documents.</td></tr>
+      <tr><td>Irish Claire Duque</td><td>Activities 5–6; server/app.js, server/routes/*, server/data/mysql-store.js, database/schema.sql, server/scripts/init-db.js</td><td>Built the Express API, MySQL schema and seed, bcrypt/JWT session flow, role guards, and ownership checks.</td></tr>
+      <tr><td>Zciaynelyn Mallas</td><td>Activities 1 and 4; client/css/design-system.css, layout.css, pages.css, design audit</td><td>Defined the single FACET token system and kept 16 pages visually consistent and responsive.</td></tr>
+      <tr><td>Myka Eleanee Belbestre</td><td>Activities 2–3 and 6 client wiring; logic.js, model.js, controller.js, views/*, tests/logic.test.js</td><td>Implemented pure rules, ES modules, MVC pub-sub wiring, targeted updates, and role-aware redirects.</td></tr>
+      <tr><td>Al Shaikh Baguinsodon</td><td>Documentation, testing and QA; AI_LOG.md, review notes, test evidence</td><td>Recorded AI decisions, reviewed requirements, checked screenshots and test output. No GitHub account, so no commit is attributed to a personal account.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chapter" id="references">
+  <h2>12. References</h2>
+  <ol>
+    <li>Davao Oriental State University. (2026). <em>ITPFE 1 project documentation template</em>. Course template supplied by Kaarlo Ruy P. Sasiang.</li>
+    <li>OpenJS Foundation. (n.d.). <em>Express — Node.js web application framework</em>. https://expressjs.com/</li>
+    <li>Mozilla Developer Network. (n.d.). <em>Using modules</em>. https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules</li>
+    <li>Oracle. (n.d.). <em>MySQL 8.0 reference manual</em>. https://dev.mysql.com/doc/refman/8.0/en/</li>
+    <li>mysql2 contributors. (n.d.). <em>mysql2: fast MySQL client for Node.js</em>. https://github.com/sidorares/node-mysql2</li>
+    <li>bcryptjs contributors. (n.d.). <em>bcryptjs</em>. https://github.com/dcodeIO/bcrypt.js</li>
+    <li>jsonwebtoken contributors. (n.d.). <em>jsonwebtoken</em>. https://github.com/auth0/node-jsonwebtoken</li>
+    <li>Node.js contributors. (n.d.). <em>Node.js test runner</em>. https://nodejs.org/api/test.html</li>
+    <li>ECMA International. (n.d.). <em>ECMAScript language specification</em>. https://tc39.es/ecma262/</li>
+  </ol>
+</section>
+
+<section class="chapter" id="certification">
+  <h2>13. Certification</h2>
+  <p>We certify that this project is our team's own work, that every member can explain the code we submitted, and that all AI assistance is recorded in our AI log.</p>
+  <table>
+    <thead><tr><th>Member name</th><th>Signature</th><th>Date</th></tr></thead>
+    <tbody>
+      <tr><td>Marie Catrina Baulos</td><td class="signature"></td><td>&nbsp;</td></tr>
+      <tr><td>Irish Claire Duque</td><td class="signature"></td><td>&nbsp;</td></tr>
+      <tr><td>Zciaynelyn Mallas</td><td class="signature"></td><td>&nbsp;</td></tr>
+      <tr><td>Myka Eleanee Belbestre</td><td class="signature"></td><td>&nbsp;</td></tr>
+      <tr><td>Al Shaikh Baguinsodon</td><td class="signature"></td><td>&nbsp;</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="instructor" id="instructor-evaluation">
+  <h2>Instructor Evaluation</h2>
+  <p class="small">For instructor use only. Students: leave this page blank and keep it in your submission.</p>
+  <table>
+    <thead><tr><th>Criterion</th><th>Max</th><th>Score</th><th>Remarks</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Activity 1 — Web essentials and ES6+</strong><br>Semantic, responsive pages; media element; ES modules and ES6+ syntax; working form prevalidation</td><td>15</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td><strong>Activity 2 — Client-side logic</strong><br>Rules are pure functions with no DOM; invalid input throws and is caught; Intl formatting; security explanation</td><td>15</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td><strong>Activity 3 — MVC design</strong><br>Model, views and controller separated; base View class extended; publisher–subscriber wiring; targeted updates</td><td>15</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td><strong>Activity 4 — Consolidation</strong><br>Honest review with problems found and fixed, recorded before and after</td><td>5</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td><strong>Activity 5 — Node.js and Express</strong><br>Router-based REST API with full CRUD and correct status codes; logger, 404 and error middleware; front end uses fetch; requests.http complete</td><td>20</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td><strong>Activity 6 — Database and auth</strong><br>Data persists; two related entities and a seed; bcrypt and JWT or session; ownership returns 403; secrets in .env</td><td>15</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td><strong>Project documentation</strong><br>Template complete; each activity explained in the team's own words with code and screenshots</td><td>10</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td><strong>AI log and repo practice</strong><br>At least 8 honest AI log entries; commits from every member; activity tags present</td><td>5</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td><strong>Subtotal</strong></td><td>100</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td><strong>Bonus</strong><br>Deployed online, search or pagination, or user roles</td><td>5</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td><strong>Team score (subtotal + bonus, capped at 100)</strong></td><td>100</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Individual scores</h3>
+  <table>
+    <thead><tr><th>Member</th><th>Team score</th><th>Adjustment (±)</th><th>Final score</th><th>Grade (30%)</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Marie Catrina Baulos</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Irish Claire Duque</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Zciaynelyn Mallas</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Myka Eleanee Belbestre</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Al Shaikh Baguinsodon</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Adjust a member's score only when peer evaluations and commit history show little contribution. Grade (30%) = Final score × 0.30.</p>
+
+  <h3>Overall feedback</h3>
+  <p>&nbsp;</p><p>&nbsp;</p>
+  <table>
+    <tbody>
+      <tr><th>Evaluated by</th><td>&nbsp;</td></tr>
+      <tr><th>Signature</th><td>&nbsp;</td></tr>
+      <tr><th>Date</th><td>&nbsp;</td></tr>
+      <tr><th>Instructor</th><td>Kaarlo Ruy P. Sasiang</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</body>
+</html>

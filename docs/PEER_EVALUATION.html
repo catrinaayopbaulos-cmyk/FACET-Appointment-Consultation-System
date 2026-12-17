@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Peer Evaluation — FACET Appointment Consultation System</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm; }
+  body { margin: 0; font: 10.5pt/1.45 "Segoe UI", Arial, sans-serif; color: #1f2933; }
+  h1 { font-size: 20pt; color: #743b20; margin: 0 0 6px; }
+  h2 { font-size: 14pt; color: #743b20; margin: 0 0 8px; border-bottom: 2px solid #f75d06; padding-bottom: 4px; }
+  h3 { font-size: 11pt; margin: 12px 0 5px; }
+  p { margin: 5px 0 9px; }
+  .small { font-size: 9pt; color: #5b6770; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 9pt; }
+  th, td { border: 1px solid #cbd2d8; padding: 5px 7px; vertical-align: top; text-align: left; }
+  th { background: #f3f5f7; }
+  tr { break-inside: avoid; }
+  .form { break-before: page; }
+  .line { border-bottom: 1px solid #1f2933; min-height: 26px; }
+  .note { border-left: 4px solid #f75d06; background: #fff8f2; padding: 7px 10px; margin: 9px 0; }
+</style>
+</head>
+<body>
+
+<h1>Peer Evaluation</h1>
+<p class="small">FACET Appointment Consultation System · ITPFE 1 — Web Systems and Technologies 2 · December 17, 2026</p>
+<div class="note"><strong>Preparation note:</strong> These forms are drafted from the repository contribution record, commit authors, tagged activity evidence, and the documented role assignments. Each member should review the wording, confirm the ratings, and sign before submission. Rating scale: 5 = excellent, 4 = good, 3 = adequate, 2 = limited, 1 = little evidence.</div>
+
+<section class="form">
+  <h2>Form 1 — Marie Catrina Baulos</h2>
+  <p><strong>Role:</strong> Team lead / repo owner, integration. <strong>GitHub:</strong> catrinaayopbaulos-cmyk</p>
+  <table>
+    <thead><tr><th>Teammate</th><th>Contribution</th><th>Quality</th><th>Collaboration</th><th>Accountability</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Irish Claire Duque</td><td>5</td><td>5</td><td>5</td><td>5</td><td>Express routers, MySQL driver, schema, seed, auth middleware</td></tr>
+      <tr><td>Zciaynelyn Mallas</td><td>5</td><td>5</td><td>5</td><td>5</td><td>One design system, responsive layout, zero-problem design audit</td></tr>
+      <tr><td>Myka Eleanee Belbestre</td><td>5</td><td>5</td><td>5</td><td>4</td><td>Pure logic, model/controller/views, role-aware client flow</td></tr>
+      <tr><td>Al Shaikh Baguinsodon</td><td>4</td><td>4</td><td>5</td><td>4</td><td>AI log, requirement review, test and screenshot evidence; no GitHub account</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Strengths observed:</strong> Every tagged activity builds on the previous one without discarding earlier work. The injected gateway let the same MVC model move from demo data to REST and MySQL cleanly.</p>
+  <p><strong>Suggested improvement:</strong> Add a live deployment earlier so the system can be evaluated outside the lab machine.</p>
+  <p><strong>Self-reflection:</strong> I owned integration, the shared page generator, and the final documentation. I can explain the shell generation, tag history, and how the palette rules are enforced. Next time I would create the remote repository before implementation.</p>
+  <p class="small">I confirm that I can explain the code and decisions for the parts I worked on.</p>
+  <p>Signature: <span class="line" style="display:inline-block;width:55%"></span> Date: <span class="line" style="display:inline-block;width:22%"></span></p>
+</section>
+
+<section class="form">
+  <h2>Form 2 — Irish Claire Duque</h2>
+  <p><strong>Role:</strong> Backend, REST API and MySQL. <strong>GitHub:</strong> irishduque3-design</p>
+  <table>
+    <thead><tr><th>Teammate</th><th>Contribution</th><th>Quality</th><th>Collaboration</th><th>Accountability</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Marie Catrina Baulos</td><td>5</td><td>5</td><td>5</td><td>5</td><td>Repo owner, shared page shell, integration across six tags</td></tr>
+      <tr><td>Zciaynelyn Mallas</td><td>5</td><td>5</td><td>4</td><td>5</td><td>Design tokens and automated consistency checks</td></tr>
+      <tr><td>Myka Eleanee Belbestre</td><td>5</td><td>5</td><td>5</td><td>4</td><td>Client gateway and MVC wiring that matched the server contract</td></tr>
+      <tr><td>Al Shaikh Baguinsodon</td><td>4</td><td>4</td><td>5</td><td>4</td><td>Test evidence, AI log, requirement cross-checking</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Strengths observed:</strong> The frontend never had to know which database driver was active. The model and gateway contract made backend changes safe.</p>
+  <p><strong>Suggested improvement:</strong> Document the local MySQL credential setup earlier so a fresh machine can switch drivers with less trial and error.</p>
+  <p><strong>Self-reflection:</strong> I built the Express API, store contract, MySQL schema and seed, bcrypt/JWT login, role guards, and 403 ownership checks. I can explain each router, the middleware order, and the queue transactions. I would improve the seed script's error messages for wrong database credentials.</p>
+  <p class="small">I confirm that I can explain the code and decisions for the parts I worked on.</p>
+  <p>Signature: <span class="line" style="display:inline-block;width:55%"></span> Date: <span class="line" style="display:inline-block;width:22%"></span></p>
+</section>
+
+<section class="form">
+  <h2>Form 3 — Zciaynelyn Mallas</h2>
+  <p><strong>Role:</strong> UI/UX and design system. <strong>GitHub:</strong> mallaszciaynelyn-code</p>
+  <table>
+    <thead><tr><th>Teammate</th><th>Contribution</th><th>Quality</th><th>Collaboration</th><th>Accountability</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Marie Catrina Baulos</td><td>5</td><td>5</td><td>5</td><td>5</td><td>Page generator and consistent integration of all portals</td></tr>
+      <tr><td>Irish Claire Duque</td><td>5</td><td>5</td><td>4</td><td>5</td><td>API shape and database constraints that kept views stable</td></tr>
+      <tr><td>Myka Eleanee Belbestre</td><td>5</td><td>5</td><td>5</td><td>4</td><td>Views that use shared classes and targeted updates</td></tr>
+      <tr><td>Al Shaikh Baguinsodon</td><td>4</td><td>4</td><td>5</td><td>4</td><td>Screenshot and documentation review against the palette rules</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Strengths observed:</strong> The official palette is used identically in student, faculty, secretary, login, booking, queue, reports, tutorial, and guide pages. Responsive changes affect layout, not identity.</p>
+  <p><strong>Suggested improvement:</strong> Add a visual regression check for a few more breakpoints beyond the current audit's structural checks.</p>
+  <p><strong>Self-reflection:</strong> I created the centralized token system and shared components, then removed conflicts found during the Activity 4 review. I can explain every palette token, the hover/focus/disabled states, and why no local theme overrides are allowed. Next time I would add more component-level documentation for future contributors.</p>
+  <p class="small">I confirm that I can explain the code and decisions for the parts I worked on.</p>
+  <p>Signature: <span class="line" style="display:inline-block;width:55%"></span> Date: <span class="line" style="display:inline-block;width:22%"></span></p>
+</section>
+
+<section class="form">
+  <h2>Form 4 — Myka Eleanee Belbestre</h2>
+  <p><strong>Role:</strong> Client-side logic, ES modules and MVC. <strong>GitHub:</strong> mykaeleanee-svg</p>
+  <table>
+    <thead><tr><th>Teammate</th><th>Contribution</th><th>Quality</th><th>Collaboration</th><th>Accountability</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Marie Catrina Baulos</td><td>5</td><td>5</td><td>5</td><td>5</td><td>One ES module entry and clean tag progression</td></tr>
+      <tr><td>Irish Claire Duque</td><td>5</td><td>5</td><td>5</td><td>5</td><td>API gateway contract, auth routes, ownership enforcement</td></tr>
+      <tr><td>Zciaynelyn Mallas</td><td>5</td><td>5</td><td>5</td><td>5</td><td>Shared component classes used by every view</td></tr>
+      <tr><td>Al Shaikh Baguinsodon</td><td>4</td><td>4</td><td>5</td><td>4</td><td>AI log and QA evidence that explained error cases</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Strengths observed:</strong> The controller is the only bridge between model and views, which made the Activity 5 and 6 changes manageable. Tests gave quick feedback after each refactor.</p>
+  <p><strong>Suggested improvement:</strong> Add even more unit tests for view rendering edge cases such as empty lists.</p>
+  <p><strong>Self-reflection:</strong> I wrote the pure rules, model, controller, and views using the addHandler pattern. I can explain how a booking flows from form view to controller to model and back to a targeted table update. I would improve the empty-state messages for each role.</p>
+  <p class="small">I confirm that I can explain the code and decisions for the parts I worked on.</p>
+  <p>Signature: <span class="line" style="display:inline-block;width:55%"></span> Date: <span class="line" style="display:inline-block;width:22%"></span></p>
+</section>
+
+<section class="form">
+  <h2>Form 5 — Al Shaikh Baguinsodon</h2>
+  <p><strong>Role:</strong> Documentation, testing and QA. <strong>GitHub:</strong> no account; contribution recorded in AI_LOG.md</p>
+  <table>
+    <thead><tr><th>Teammate</th><th>Contribution</th><th>Quality</th><th>Collaboration</th><th>Accountability</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Marie Catrina Baulos</td><td>5</td><td>5</td><td>5</td><td>5</td><td>Repository setup, tag history, integration, final docs</td></tr>
+      <tr><td>Irish Claire Duque</td><td>5</td><td>5</td><td>5</td><td>5</td><td>Backend endpoints and security rules matched the documentation</td></tr>
+      <tr><td>Zciaynelyn Mallas</td><td>5</td><td>5</td><td>5</td><td>5</td><td>Consistent palette across every screenshot reviewed</td></tr>
+      <tr><td>Myka Eleanee Belbestre</td><td>5</td><td>5</td><td>5</td><td>5</td><td>Pure logic and MVC tests produced clear pass/fail evidence</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Strengths observed:</strong> Each activity has a tag, explanatory document, and test or audit evidence. AI suggestions were recorded honestly, including rejected ones.</p>
+  <p><strong>Suggested improvement:</strong> Add a plain-language walkthrough video for the secretary queue flow.</p>
+  <p><strong>Self-reflection:</strong> I checked the requirements against the repository, recorded AI decisions in AI_LOG.md, reviewed screenshots and audit output, and helped keep the documentation aligned with the code. I do not have a GitHub account, so no commit is attributed to my own handle; my contribution is evidenced in the shared log and documents. I would improve by setting up an account earlier so my commits could be traced directly.</p>
+  <p class="small">I confirm that I can explain the code and decisions for the parts I worked on.</p>
+  <p>Signature: <span class="line" style="display:inline-block;width:55%"></span> Date: <span class="line" style="display:inline-block;width:22%"></span></p>
+</section>
+
+</body>
+</html>

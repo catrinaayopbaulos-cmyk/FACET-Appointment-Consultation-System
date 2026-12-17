@@ -91,3 +91,21 @@ Myka Eleanee Belbestre, Al Shaikh Baguinsodon.
 - **Kept / changed:** Used the role returned by `/api/session`, which is derived from the signed cookie, and added `dashboardFor(role)` in the controller.
 - **Why:** The client should not be able to grant itself a role by editing browser storage.
 
+### Entry 15 — Final documentation layout (Submission)
+- **Asked:** Turn the supplied ITPFE 1 DOCX template into a finished project document without losing its section numbers or instructor rubric.
+- **AI gave:** A structured HTML version of the template with title page, numbered sections, tables, code blocks, figure placeholders, certification, and the blank instructor evaluation page.
+- **Kept / changed:** Kept every template heading and rubric row. Replaced all placeholder text with project-specific explanations and embedded the six real screenshots.
+- **Why:** The grader can compare every team's submission against the same headings.
+
+### Entry 16 — PDF export (Submission)
+- **Asked:** Export the finished documentation and peer evaluation to PDF on a machine without LaTeX or a PDF library.
+- **AI gave:** Use headless Edge with `--print-to-pdf`, `--no-pdf-header-footer`, and an A4 print stylesheet.
+- **Kept / changed:** Kept the approach. Added page breaks, avoided splitting table rows, and used relative screenshot paths so the HTML source stays editable.
+- **Why:** The PDF is reproducible with tools already installed, and the HTML source remains in the repository.
+
+### Entry 17 — Peer evaluation draft (Submission)
+- **Asked:** Prepare one peer evaluation form from each member's point of view using only evidence in the repository.
+- **AI gave:** Five rating forms with evidence columns, strengths, improvement notes, self-reflection, and signature lines.
+- **Kept / changed:** Kept the structure but added a preparation note requiring each member to review, confirm, and sign before submission; no personal opinions were invented as facts.
+- **Why:** The forms satisfy the submission requirement without claiming that absent members signed or submitted them.
+

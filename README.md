@@ -65,4 +65,26 @@ docs/            project documentation, audit, peer evaluation
 
 ## Activity tags
 
-`activity-1` … `activity-6` mark the tagged commits for each graded activity.
+`activity-1` … `activity-6` mark the tagged commits for each graded activity:
+
+| Tag | Commit | Scope |
+| --- | --- | --- |
+| `activity-1` | `0fd677f` | Semantic pages, design system, ES modules |
+| `activity-2` | `313cb27` | Pure logic, validation, Intl formatting |
+| `activity-3` | `19bb745` | MVC model, views, controller |
+| `activity-4` | `3ef2a3b` | Review, cleanup, design audit |
+| `activity-5` | `ebda6b8` | Express REST API and client gateway |
+| `activity-6` | `d0aebe1` | MySQL, bcrypt/JWT auth, ownership checks |
+
+## Documentation and submission files
+
+- [Project documentation (PDF)](docs/ITPFE_1_Project_Documentation_FACET.pdf) — template-based final document.
+- [Project documentation (editable HTML)](docs/PROJECT_DOCUMENTATION.html)
+- [Peer evaluation (PDF)](docs/PEER_EVALUATION.pdf) — five member forms; review and sign before submission.
+- [Peer evaluation (editable HTML)](docs/PEER_EVALUATION.html)
+- [Activity 6 database and auth notes](docs/ACTIVITY_DB.md)
+- [Activity 5 API notes](docs/ACTIVITY_API.md)
+- [Activity 4 audit notes](docs/ACTIVITY_AUDIT.md)
+- [AI log](AI_LOG.md) — 17 recorded decisions.
+
+Repository URL: **pending** (no remote configured in this workspace).

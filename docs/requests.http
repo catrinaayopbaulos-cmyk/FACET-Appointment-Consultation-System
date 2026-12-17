@@ -1,4 +1,12 @@
 @base = http://localhost:3000/api
+@studentEmail = juan@dorsu.edu.ph
+@facultyEmail = ana.reyes@dorsu.edu.ph
+@secretaryEmail = secretary@dorsu.edu.ph
+@password = Facet@2026
+
+# Run the login request before protected routes. VS Code REST Client keeps the
+# Set-Cookie value for later requests in the same file. Update the appointment
+# id and dates if the seed data has changed.
 
 ### Health check
 GET {{base}}/health
@@ -12,7 +20,7 @@ GET {{base}}/faculty/1
 ### Availability slots
 GET {{base}}/availability
 
-### Add an availability slot
+### Add an availability slot (faculty / secretary / admin)
 POST {{base}}/availability
 Content-Type: application/json
 
@@ -24,8 +32,62 @@ Content-Type: application/json
   "facultyId": 1
 }
 
-### List appointments
+### Register a new account (Activity 6)
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Test Student",
+  "email": "test.student@dorsu.edu.ph",
+  "studentId": "2026-0099",
+  "role": "student",
+  "password": "Facet@2026",
+  "confirmPassword": "Facet@2026"
+}
+
+### FAILURE — duplicate registration (409)
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Juan D. Cruz",
+  "email": "{{studentEmail}}",
+  "studentId": "2026-0001",
+  "role": "student",
+  "password": "Facet@2026",
+  "confirmPassword": "Facet@2026"
+}
+
+### Sign in as student (sets HttpOnly facet_token cookie)
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "{{studentEmail}}", "password": "{{password}}" }
+
+### Sign in as secretary — run this instead when testing approvals / queue
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "{{secretaryEmail}}", "password": "{{password}}" }
+
+### FAILURE — wrong password (401)
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "{{studentEmail}}", "password": "WrongPassword1" }
+
+### Current session
+GET {{base}}/session
+
+### FAILURE — anonymous session (null)
+GET {{base}}/session
+Cookie: facet_token=invalid.token.value
+
+### List appointments (scoped by signed-in user)
 GET {{base}}/appointments
+
+### Get one appointment
+GET {{base}}/appointments/103
 
 ### Create an appointment
 POST {{base}}/appointments
@@ -38,56 +100,101 @@ Content-Type: application/json
   "email": "juan@dorsu.edu.ph",
   "facultyId": "1",
   "office": "Faculty of Computing, Engineering, and Technology (FACET)",
-  "date": "2026-12-22",
+  "date": "2026-12-24",
   "time": "09:30",
   "concern": "I would like to discuss my thesis proposal."
 }
 
-### Approve an appointment
+### FAILURE — invalid appointment (400 with field name)
+POST {{base}}/appointments
+Content-Type: application/json
+
+{
+  "studentName": "Juan D. Cruz",
+  "studentId": "2026-0001",
+  "courseYear": "BSCS 3rd year",
+  "email": "juan@dorsu.edu.ph",
+  "facultyId": "1",
+  "office": "Faculty of Computing, Engineering, and Technology (FACET)",
+  "date": "2026-12-24",
+  "time": "09:30",
+  "concern": "short"
+}
+
+### FAILURE — unauthenticated appointment creation (401)
+POST {{base}}/appointments
+Cookie: facet_token=invalid.token.value
+Content-Type: application/json
+
+{
+  "studentName": "Juan D. Cruz",
+  "studentId": "2026-0001",
+  "courseYear": "BSCS 3rd year",
+  "email": "juan@dorsu.edu.ph",
+  "facultyId": "1",
+  "office": "Faculty of Computing, Engineering, and Technology (FACET)",
+  "date": "2026-12-24",
+  "time": "09:30",
+  "concern": "I would like to discuss my thesis proposal."
+}
+
+### Approve an appointment (secretary only)
 PATCH {{base}}/appointments/103
 Content-Type: application/json
 
 { "status": "Approved" }
 
-### Check in (student receives a queue number)
+### FAILURE — student cannot approve (403); sign in as student first
+PATCH {{base}}/appointments/103
+Content-Type: application/json
+
+{ "status": "Approved" }
+
+### FAILURE — invalid status jump (400)
+PATCH {{base}}/appointments/103
+Content-Type: application/json
+
+{ "status": "Completed" }
+
+### Check in (student owner or secretary)
 POST {{base}}/appointments/103/check-in
+
+### FAILURE — another student cannot check in (403)
+POST {{base}}/appointments/103/check-in
+Cookie: facet_token=invalid.token.value
 
 ### Public queue display
 GET {{base}}/queue
 
-### Call the next student
+### Call the next student (secretary only)
 POST {{base}}/queue/call-next
 
-### Complete the current transaction
+### FAILURE — student cannot call next (403); sign in as student first
+POST {{base}}/queue/call-next
+
+### Complete the current transaction (secretary only)
 POST {{base}}/queue/complete
 
-### Notifications
+### Notifications (private to signed-in user)
 GET {{base}}/notifications
 
 ### Mark all notifications as read
 PATCH {{base}}/notifications/read
 
-### Report summary
+### Report summary (secretary only)
 GET {{base}}/reports/summary
 
-### Register (Activity 6)
-POST {{base}}/auth/register
-Content-Type: application/json
+### FAILURE — student cannot view reports (403); sign in as student first
+GET {{base}}/reports/summary
 
-{
-  "fullName": "Juan D. Cruz",
-  "email": "juan@dorsu.edu.ph",
-  "studentId": "2026-0001",
-  "role": "student",
-  "password": "Facet@2026",
-  "confirmPassword": "Facet@2026"
-}
+### Delete an appointment (owner or secretary)
+DELETE {{base}}/appointments/103
 
-### Sign in (Activity 6)
-POST {{base}}/auth/login
-Content-Type: application/json
+### FAILURE — deleted appointment is gone (404)
+GET {{base}}/appointments/103
 
-{ "email": "juan@dorsu.edu.ph", "password": "Facet@2026" }
+### FAILURE — unknown route (404)
+GET {{base}}/does-not-exist
 
-### Current session
-GET {{base}}/session
+### Logout (clears the session cookie)
+POST {{base}}/auth/logout

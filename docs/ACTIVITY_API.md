@@ -56,10 +56,10 @@ logged on the server only.
 | POST | `/api/queue/call-next` | Call the next waiting student |
 | POST | `/api/queue/complete` | Complete the serving student |
 | GET | `/api/reports/summary` | Counts and fees by office |
-| POST | `/api/auth/register` | Validate registration payload |
-| POST | `/api/auth/login` | Validate login payload |
-| POST | `/api/auth/logout` | End session |
-| GET | `/api/session` | Current user |
+| POST | `/api/auth/register` | Create an account with a bcrypt password hash |
+| POST | `/api/auth/login` | Verify password and set the HttpOnly JWT cookie |
+| POST | `/api/auth/logout` | Clear the session cookie |
+| GET | `/api/session` | Current user from the signed cookie, or null |
 
 The ready-to-run requests are in `docs/requests.http`.
 
@@ -83,4 +83,6 @@ npm test
 
 The suite starts the Express app on an ephemeral port and exercises health,
 validation (400 with a field name), CRUD, the status flow, check-in, queue
-controls, reports and the JSON 404 handler. The full suite passes.
+controls, reports, the JSON 404 handler, login, HttpOnly cookie handling,
+duplicate registration, wrong passwords, 403 ownership/role checks, private
+notifications and logout. All 27 tests pass.
