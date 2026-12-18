@@ -86,9 +86,9 @@ docs/            project documentation, audit, peer evaluation
 
 ## Documentation and submission files
 
-- [Project documentation (PDF)](docs/ITPFE_1_Project_Documentation_FACET.pdf) — template-based final document.
+- [Project documentation (PDF)](docs/ITPFE_1_Project_Documentation_FACET.pdf) — final team-supplied PDF.
 - [Project documentation (editable HTML)](docs/PROJECT_DOCUMENTATION.html)
-- [Peer evaluation (PDF)](docs/PEER_EVALUATION.pdf) — five member forms; review and sign before submission.
+- [Peer evaluation (PDF)](docs/PEER_EVALUATION.pdf) — final team-supplied PDF with one form for each member.
 - [Peer evaluation (editable HTML)](docs/PEER_EVALUATION.html)
 - [Activity 6 database and auth notes](docs/ACTIVITY_DB.md)
 - [Activity 5 API notes](docs/ACTIVITY_API.md)

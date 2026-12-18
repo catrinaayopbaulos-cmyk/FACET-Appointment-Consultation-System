@@ -4,9 +4,9 @@
 
 | File | Purpose |
 | --- | --- |
-| `ITPFE_1_Project_Documentation_FACET.pdf` | Finished ITPFE 1 documentation, exported from the editable HTML source |
+| `ITPFE_1_Project_Documentation_FACET.pdf` | Final team-supplied ITPFE 1 documentation PDF |
 | `PROJECT_DOCUMENTATION.html` | Editable source following the template section numbers and instructor rubric |
-| `PEER_EVALUATION.pdf` | Peer evaluation forms for the five members |
+| `PEER_EVALUATION.pdf` | Final team-supplied peer evaluation PDF for the five members |
 | `PEER_EVALUATION.html` | Editable peer evaluation source |
 | `FINAL_SUBMISSION.md` | Completion checklist and remaining external steps |
 
@@ -21,6 +21,9 @@
 | `ACTIVITY_DB.md` | 6 | MySQL schema rationale, data model, auth and authorization |
 | `RENDER_DEPLOYMENT.md` | Deployment | Verified free-only combined frontend/backend deployment on Render |
 | `screenshots/*.png` | 1–6 | Real browser captures used as figures in the PDF |
+
+The two submitted PDFs are the team's final supplied versions. Regenerating from
+the editable HTML files would overwrite them.
 
 Regenerate the PDFs after editing the HTML sources with headless Edge:
 
